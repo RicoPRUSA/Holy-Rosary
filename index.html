@@ -96,12 +96,12 @@ main{flex:1;position:relative;z-index:1;padding:0 22px}
   height:108px;
   margin:0 auto 14px;
   border-radius:50%;
-  border:1px solid var(--line);
+  border:1px solid var(--gold);
   box-shadow:var(--shadow-soft);
   display:flex;
   align-items:center;
   justify-content:center;
-  background:rgba(var(--gold-rgb),.18);
+  background:var(--gold);
   position:relative;
   transition:background-color .3s ease, border-color .3s ease;
 }
@@ -109,11 +109,11 @@ main{flex:1;position:relative;z-index:1;padding:0 22px}
 .medallion .medallion-svg{
   width:96px;
   height:96px;
-  color:var(--gold-text);
+  color:var(--white);
   transition:color .3s ease;
 }
 
-h1.title{font-family:'Fraunces',serif;font-weight:500;font-size:27px;letter-spacing:-.01em;margin:0 0 5px;color:var(--ink-deep)}
+h1.title{font-family:'Fraunces',serif;font-weight:500;font-size:27px;letter-spacing:-.01em;margin:0 0 5px;color:var(--gold-text)}
 .subtitle{font-size:13px;color:var(--ink);opacity:.72;letter-spacing:.01em;font-style:italic}
 
 .season-badge{
@@ -126,12 +126,12 @@ h1.title{font-family:'Fraunces',serif;font-weight:500;font-size:27px;letter-spac
   font-weight:600;
   letter-spacing:.1em;
   text-transform:uppercase;
-  color:var(--accent-text);
-  background:rgba(var(--gold-rgb),.18);
+  color:var(--white);
+  background:var(--gold);
   padding:6px 14px;
   border-radius:999px;
 }
-.season-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.season-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--white);opacity:.85}
 .week-label{
   margin-top:7px;
   font-family:'Inter',sans-serif;
@@ -748,7 +748,7 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
    of being stuck on whatever was cached the very first time. */
 /* APP VERSION — bump this one number on every release. It feeds the version
    label on the home screen and the service-worker cache name. */
-const APP_VERSION = 33;
+const APP_VERSION = 34;
 document.addEventListener('DOMContentLoaded',()=>{const v=document.getElementById('appVersion');if(v)v.textContent='v'+APP_VERSION;});
 if ('serviceWorker' in navigator) {
   const swCode = `
