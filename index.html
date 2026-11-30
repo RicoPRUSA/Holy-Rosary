@@ -748,7 +748,7 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
    of being stuck on whatever was cached the very first time. */
 /* APP VERSION — bump this one number on every release. It feeds the version
    label on the home screen and the service-worker cache name. */
-const APP_VERSION = 34;
+const APP_VERSION = 35;
 document.addEventListener('DOMContentLoaded',()=>{const v=document.getElementById('appVersion');if(v)v.textContent='v'+APP_VERSION;});
 if ('serviceWorker' in navigator) {
   const swCode = `
@@ -1564,6 +1564,35 @@ function applySeasonTheme(e){
   }
   const o=document.getElementById("seasonBadge");
   o&&(o.textContent=t.label[currentLang]);
+  updateBrowserChrome(t);
+}
+
+/* Season-colored browser chrome: the <meta theme-color> (address/status bar on
+   Android and Safari) and the tab favicon (medallion drawn in the season color).
+   The installed home-screen icon is fixed by the OS and can't change. */
+let faviconSeed=0;
+function updateBrowserChrome(t){
+  try{
+    const dark=document.documentElement.classList.contains("dark-mode");
+    const bg=(getComputedStyle(document.documentElement).getPropertyValue("--cream")||"").trim();
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.setAttribute("content",dark&&bg?bg:t.gold);
+    const src=document.querySelector(".medallion-svg");
+    if(!src) return;
+    const seed=++faviconSeed;
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="128" height="128">'+src.innerHTML.replace(/currentColor/g,"#fff")+'</svg>';
+    const img=new Image();
+    img.onload=()=>{
+      if(seed!==faviconSeed) return;
+      const c=document.createElement("canvas");c.width=c.height=128;
+      const x=c.getContext("2d");
+      x.fillStyle=t.gold;x.beginPath();x.arc(64,64,64,0,Math.PI*2);x.fill();
+      x.drawImage(img,10,10,108,108);
+      const link=document.querySelector('link[rel="icon"]');
+      if(link){link.type="image/png";link.removeAttribute("sizes");link.href=c.toDataURL("image/png");}
+    };
+    img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+  }catch(e){}
 }
 
 /* ============ TOUCH SWIPE GESTURES & ANIMATION ============ */
