@@ -756,7 +756,7 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
    of being stuck on whatever was cached the very first time. */
 /* APP VERSION — bump this one number on every release. It feeds the version
    label on the home screen and the service-worker cache name. */
-const APP_VERSION = 36;
+const APP_VERSION = 37;
 document.addEventListener('DOMContentLoaded',()=>{const v=document.getElementById('appVersion');if(v)v.textContent='v'+APP_VERSION;});
 if ('serviceWorker' in navigator) {
   const swCode = `
@@ -1633,7 +1633,11 @@ function stepSpeechText(){
   c.querySelectorAll("textarea,.step-intention-hint,svg,script,style").forEach(n=>n.remove());
   c.querySelectorAll("br").forEach(n=>n.replaceWith(" "));
   const parts=[];
-  c.querySelectorAll(".decade-flag,.step-eyebrow,.step-title,.step-fruit,.step-body,.step-sub,.step-note").forEach(n=>{
+  /* Jump straight into the prayer: skip the eyebrow/title lines. Mysteries keep
+     their name, and the intention step keeps its lead-in, since they have no body. */
+  const t=(sequence[stepIndex]||{}).type;
+  const sel=t==="mystery"?".step-title,.step-body":t==="intention"?".step-eyebrow":".step-body";
+  c.querySelectorAll(sel).forEach(n=>{
     const t=n.textContent.replace(/\s+/g," ").trim();if(t) parts.push(t);
   });
   let txt=parts.length?parts.join(". "):c.textContent.replace(/\s+/g," ").trim();
