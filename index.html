@@ -437,7 +437,7 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
   box-shadow:var(--shadow-pill);
 }
 
-.pray-controls{display:flex;gap:30px;padding:2px 0;align-items:center;justify-content:center}
+.pray-controls{display:flex;gap:18px;padding:2px 0;align-items:center;justify-content:center}
 .ctrl-btn{
   width:40px;
   height:40px;
@@ -460,6 +460,8 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
 }
 .ctrl-btn svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ctrl-btn:disabled{opacity:.2;cursor:not-allowed}
+.ctrl-btn.on{background:rgba(var(--gold-rgb),.2) !important;border-radius:50% !important}
+.ctrl-btn.hidden{display:none}
 .ctrl-btn:active:not(:disabled){transform:scale(0.88);opacity:0.6}
 
 .swipe-hint-underneath{
@@ -703,6 +705,12 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
           <button class="ctrl-btn" id="exitHomeBtn" aria-label="Return home">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V10"/></svg>
           </button>
+          <button class="ctrl-btn" id="speakBtn" aria-label="Read aloud" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5.5a9.5 9.5 0 010 13"/></svg>
+          </button>
+          <button class="ctrl-btn" id="autoAdvBtn" aria-label="Auto-advance after reading" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17l5-5-5-5M13 17l5-5-5-5"/></svg>
+          </button>
           <button class="ctrl-btn primary" id="nextBtn" aria-label="Next step">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
           </button>
@@ -748,7 +756,7 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
    of being stuck on whatever was cached the very first time. */
 /* APP VERSION — bump this one number on every release. It feeds the version
    label on the home screen and the service-worker cache name. */
-const APP_VERSION = 35;
+const APP_VERSION = 36;
 document.addEventListener('DOMContentLoaded',()=>{const v=document.getElementById('appVersion');if(v)v.textContent='v'+APP_VERSION;});
 if ('serviceWorker' in navigator) {
   const swCode = `
@@ -834,8 +842,8 @@ const MYSTERY_SETS={
 };
 
 const TRANSLATIONS={
-  en:{brand:"Holy Rosary",title:"The Holy Rosary",subtitle:"Pray always, and do not lose heart",todayPrefix:"Today",deceasedLabel:"Pray for a Deceased Loved One",deceasedPlaceholder:"Name of Deceased (e.g. John)",genderMale:"He/Him",genderFemale:"She/Her",genderPlural:"They/Them",sectionDays:"Choose a Day",summaryPrayers:"Prayers of the Rosary",footer:"Hail Mary, full of grace, the Lord is with thee.",backBtn:"Days",beginBtn:"Begin the Rosary",compTitle:"Rosary Complete",compQuote:'"Through the Rosary, may we come to know and love Jesus more deeply, through the heart of His Mother."',doneBtn:"Return Home",backCtrl:"Back",homeCtrl:"Home",nextCtrl:"Next",finishCtrl:"Finish",daysNames:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],textSizeLabel:"Text",swipeHint:"Swipe left/right to navigate",resumeTitle:"Resume Active Rosary",resumeSub:"Step {step} of {total}",resumeBtn:"Resume",selectPrompt:"-- Select a Day --",intentionLabel:"Your Intention (optional)",intentionPlaceholder:"What are you praying for today?",intentionEyebrow:"I Offer This Rosary For",intentionTitle:"Your Intention",closeLabel:"Close",prayerSelectPrompt:"-- Select a Prayer --",intentionHint:"Optional. Type it here, then swipe or tap Next to continue."},
-  es:{brand:"Santo Rosario",title:"El Santo Rosario",subtitle:"Orad siempre, y no desaniméis",todayPrefix:"Hoy",deceasedLabel:"Rezar por un Ser Querido Difunto",deceasedPlaceholder:"Nombre del difunto (ej. Juan)",genderMale:"Él",genderFemale:"Ella",genderPlural:"Ellos",sectionDays:"Elige un Día",summaryPrayers:"Oraciones del Rosario",footer:"Dios te salve, María, llena eres de gracia, el Señor es contigo.",backBtn:"Días",beginBtn:"Comenzar el Rosario",compTitle:"Rosario Completado",compQuote:'"A través del Rosario, podamos conocer y amar más profundamente a Jesús, a través del corazón de su Madre."',doneBtn:"Volver al Inicio",backCtrl:"Atrás",homeCtrl:"Inicio",nextCtrl:"Siguiente",finishCtrl:"Terminar",daysNames:["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],textSizeLabel:"Texto",swipeHint:"Desliza a los lados para navegar",resumeTitle:"Continuar Rosario",resumeSub:"Paso {step} de {total}",resumeBtn:"Continuar",selectPrompt:"-- Selecciona un Día --",intentionLabel:"Tu Intención (opcional)",intentionPlaceholder:"¿Por qué intención rezas hoy?",intentionEyebrow:"Ofrezco Este Rosario Por",intentionTitle:"Tu Intención",closeLabel:"Cerrar",prayerSelectPrompt:"-- Selecciona una Oración --",intentionHint:"Opcional. Escríbela aquí y luego desliza o toca Siguiente."}
+  en:{brand:"Holy Rosary",title:"The Holy Rosary",subtitle:"Pray always, and do not lose heart",todayPrefix:"Today",deceasedLabel:"Pray for a Deceased Loved One",deceasedPlaceholder:"Name of Deceased (e.g. John)",genderMale:"He/Him",genderFemale:"She/Her",genderPlural:"They/Them",sectionDays:"Choose a Day",summaryPrayers:"Prayers of the Rosary",footer:"Hail Mary, full of grace, the Lord is with thee.",backBtn:"Days",beginBtn:"Begin the Rosary",compTitle:"Rosary Complete",compQuote:'"Through the Rosary, may we come to know and love Jesus more deeply, through the heart of His Mother."',doneBtn:"Return Home",backCtrl:"Back",homeCtrl:"Home",nextCtrl:"Next",finishCtrl:"Finish",daysNames:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],textSizeLabel:"Text",swipeHint:"Swipe left/right to navigate",resumeTitle:"Resume Active Rosary",resumeSub:"Step {step} of {total}",resumeBtn:"Resume",selectPrompt:"-- Select a Day --",intentionLabel:"Your Intention (optional)",intentionPlaceholder:"What are you praying for today?",intentionEyebrow:"I Offer This Rosary For",intentionTitle:"Your Intention",closeLabel:"Close",audioLabel:"Read aloud",autoLabel:"Auto-advance after reading",prayerSelectPrompt:"-- Select a Prayer --",intentionHint:"Optional. Type it here, then swipe or tap Next to continue."},
+  es:{brand:"Santo Rosario",title:"El Santo Rosario",subtitle:"Orad siempre, y no desaniméis",todayPrefix:"Hoy",deceasedLabel:"Rezar por un Ser Querido Difunto",deceasedPlaceholder:"Nombre del difunto (ej. Juan)",genderMale:"Él",genderFemale:"Ella",genderPlural:"Ellos",sectionDays:"Elige un Día",summaryPrayers:"Oraciones del Rosario",footer:"Dios te salve, María, llena eres de gracia, el Señor es contigo.",backBtn:"Días",beginBtn:"Comenzar el Rosario",compTitle:"Rosario Completado",compQuote:'"A través del Rosario, podamos conocer y amar más profundamente a Jesús, a través del corazón de su Madre."',doneBtn:"Volver al Inicio",backCtrl:"Atrás",homeCtrl:"Inicio",nextCtrl:"Siguiente",finishCtrl:"Terminar",daysNames:["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],textSizeLabel:"Texto",swipeHint:"Desliza a los lados para navegar",resumeTitle:"Continuar Rosario",resumeSub:"Paso {step} de {total}",resumeBtn:"Continuar",selectPrompt:"-- Selecciona un Día --",intentionLabel:"Tu Intención (opcional)",intentionPlaceholder:"¿Por qué intención rezas hoy?",intentionEyebrow:"Ofrezco Este Rosario Por",intentionTitle:"Tu Intención",closeLabel:"Cerrar",audioLabel:"Leer en voz alta",autoLabel:"Avanzar automáticamente al terminar",prayerSelectPrompt:"-- Selecciona una Oración --",intentionHint:"Opcional. Escríbela aquí y luego desliza o toca Siguiente."}
 };
 
 const DAY_SCHEDULE=[{nameIndex:0,key:"glorious"},{nameIndex:1,key:"joyful"},{nameIndex:2,key:"sorrowful"},{nameIndex:3,key:"glorious"},{nameIndex:4,key:"luminous"},{nameIndex:5,key:"sorrowful"},{nameIndex:6,key:"joyful"}];
@@ -984,6 +992,7 @@ function translateUI(){
   document.getElementById("ui-textSizeLabel").textContent=trans.textSizeLabel;
   document.getElementById("ui-swipeHint").textContent=trans.swipeHint;
   document.getElementById("infoBtn").setAttribute("aria-label",trans.summaryPrayers);
+  ["speakBtn","autoAdvBtn"].forEach((id,i)=>{const b=document.getElementById(id);if(b){const l=i?trans.autoLabel:trans.audioLabel;b.setAttribute("aria-label",l);b.title=l;}});
   document.getElementById("sheetCloseBtn").setAttribute("aria-label",trans.closeLabel);
   document.getElementById("sheetTitle").textContent=trans.summaryPrayers;
   const weekLabelEl=document.getElementById("weekLabel");
@@ -1598,6 +1607,83 @@ function updateBrowserChrome(t){
 /* ============ TOUCH SWIPE GESTURES & ANIMATION ============ */
 let touchStartX=0, touchEndX=0;
 
+/* ============ READ ALOUD + AUTO-ADVANCE ============
+   Uses the device's built-in speech (speechSynthesis). Speaker button = read each
+   step aloud; double-arrow button = move to the next step when reading finishes. */
+const HAS_TTS=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
+let audioOn=false,autoAdv=false,speakToken=0,lastSpokenKey="",advTimer=null;
+try{audioOn=localStorage.getItem("rosary_audio")==="1";autoAdv=localStorage.getItem("rosary_autoadv")==="1";}catch(e){}
+function pickVoice(){
+  const lang=currentLang==="es"?"es":"en";
+  const vs=(speechSynthesis.getVoices()||[]).filter(v=>(v.lang||"").toLowerCase().replace("_","-").startsWith(lang));
+  if(!vs.length) return null;
+  const pref=lang==="es"?["es-us","es-mx","es-es"]:["en-us","en-gb"];
+  const score=v=>{
+    let n=0;const nm=(v.name||"").toLowerCase(),l=(v.lang||"").toLowerCase().replace("_","-");
+    if(/premium|enhanced|siri/.test(nm)) n+=4;
+    const k=pref.indexOf(l);if(k>=0) n+=3-k;
+    if(v.localService) n+=1;
+    return n;
+  };
+  return vs.sort((a,b)=>score(b)-score(a))[0];
+}
+function stepSpeechText(){
+  const m=document.getElementById("prayMain");
+  const c=m.cloneNode(true);
+  c.querySelectorAll("textarea,.step-intention-hint,svg,script,style").forEach(n=>n.remove());
+  c.querySelectorAll("br").forEach(n=>n.replaceWith(" "));
+  const parts=[];
+  c.querySelectorAll(".decade-flag,.step-eyebrow,.step-title,.step-fruit,.step-body,.step-sub,.step-note").forEach(n=>{
+    const t=n.textContent.replace(/\s+/g," ").trim();if(t) parts.push(t);
+  });
+  let txt=parts.length?parts.join(". "):c.textContent.replace(/\s+/g," ").trim();
+  const ta=document.getElementById("stepIntention");
+  if(ta&&ta.value.trim()) txt+=". "+ta.value.trim();
+  return txt.replace(/\.\s*\./g,".");
+}
+function stopSpeech(){
+  speakToken++;lastSpokenKey="";
+  clearTimeout(advTimer);advTimer=null;
+  if(HAS_TTS){try{speechSynthesis.cancel();}catch(e){}}
+}
+function speakStep(){
+  if(!HAS_TTS||!audioOn) return;
+  const e=sequence[stepIndex];if(!e) return;
+  const key=stepIndex+"|"+currentLang;
+  if(key===lastSpokenKey) return;
+  lastSpokenKey=key;
+  const my=++speakToken;
+  clearTimeout(advTimer);advTimer=null;
+  try{speechSynthesis.cancel();}catch(err){}
+  const u=new SpeechSynthesisUtterance(stepSpeechText());
+  u.lang=currentLang==="es"?"es-US":"en-US";
+  const v=pickVoice();if(v){u.voice=v;u.lang=v.lang;}
+  u.rate=.92;
+  const done=()=>{
+    if(my!==speakToken||!audioOn||!autoAdv) return;
+    if(e.type==="intention") return;               /* wait for the person to finish typing */
+    if(stepIndex>=sequence.length-1) return;       /* never auto-finish the rosary */
+    advTimer=setTimeout(()=>{
+      if(my===speakToken&&audioOn&&autoAdv&&!isTransitioning) document.getElementById("nextBtn").click();
+    },1400);
+  };
+  u.onend=done;
+  u.onerror=ev=>{if(ev&&(ev.error==="interrupted"||ev.error==="canceled")) return;};
+  /* iOS needs a short gap after cancel() before speak() or the new text is dropped */
+  setTimeout(()=>{if(my===speakToken) speechSynthesis.speak(u);},60);
+}
+function refreshAudioButtons(){
+  const sb=document.getElementById("speakBtn"),ab=document.getElementById("autoAdvBtn");
+  if(!sb||!ab) return;
+  if(!HAS_TTS){sb.classList.add("hidden");ab.classList.add("hidden");return;}
+  sb.classList.toggle("on",audioOn);sb.setAttribute("aria-pressed",String(audioOn));
+  ab.classList.toggle("on",autoAdv);ab.setAttribute("aria-pressed",String(autoAdv));
+}
+function saveAudioPrefs(){try{localStorage.setItem("rosary_audio",audioOn?"1":"0");localStorage.setItem("rosary_autoadv",autoAdv?"1":"0");}catch(e){}}
+const _renderStepBase=renderStep;
+renderStep=function(){_renderStepBase.apply(this,arguments);if(audioOn) speakStep();};
+if(HAS_TTS){try{speechSynthesis.onvoiceschanged=()=>{};speechSynthesis.getVoices();}catch(e){}}
+
 function animatedStepChange(direction){
   /* Perf/bug fix: guard against overlapping animations from rapid taps, which
      previously could desync stepIndex from what was rendered. */
@@ -1753,11 +1839,22 @@ document.getElementById("beginBtn").addEventListener("click",()=>{
   renderStep();
 });
 
+document.getElementById("speakBtn").addEventListener("click",()=>{
+  audioOn=!audioOn;saveAudioPrefs();refreshAudioButtons();
+  if(audioOn) speakStep(); else stopSpeech();
+});
+document.getElementById("autoAdvBtn").addEventListener("click",()=>{
+  autoAdv=!autoAdv;saveAudioPrefs();refreshAudioButtons();
+  if(autoAdv&&!audioOn){audioOn=true;saveAudioPrefs();refreshAudioButtons();speakStep();}
+});
+refreshAudioButtons();
+
 document.getElementById("nextBtn").addEventListener("click",()=>{
   if(isTransitioning) return;
   if(stepIndex < sequence.length - 1){
     animatedStepChange('next');
   } else {
+    stopSpeech();
     clearSavedState();
     recordStreakCompletion();
     showScreen("complete");
@@ -1772,12 +1869,14 @@ document.getElementById("prevBtn").addEventListener("click",()=>{
 });
 
 document.getElementById("exitHomeBtn").addEventListener("click",()=>{
+  stopSpeech();
   saveState();
   showScreen("home");
   renderHome();
 });
 
 document.getElementById("doneBtn").addEventListener("click",()=>{
+  stopSpeech();
   clearSavedState();
   showScreen("home");
   renderHome();
