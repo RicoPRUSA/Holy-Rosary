@@ -299,6 +299,8 @@ h1.title{font-family:'Fraunces',serif;font-weight:500;font-size:27px;letter-spac
 .step-intention-input::placeholder{color:var(--ink);opacity:.5}
 .step-intention-hint{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--ink);opacity:.6;margin-top:10px;text-align:center}
 
+.reminder-link{display:block;margin:22px auto 0;background:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:500;color:var(--gold-text);cursor:pointer}
+.reminder-link:active{transform:scale(.97)}
 footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px;color:var(--ink);opacity:.5;margin-top:28px;font-style:italic}
 
 /* Overview Screen */
@@ -656,6 +658,7 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
         <div class="prayer-display hidden" id="prayerDisplay"></div>
       </div>
 
+      <button class="reminder-link" id="holyReminderBtn" type="button">🔔 <span id="ui-holyReminder">Add holy day reminders to my calendar</span></button>
       <footer class="home-foot" id="ui-footer">Hail Mary, full of grace, the Lord is with thee.</footer>
     </main>
   </div>
@@ -757,7 +760,7 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
    of being stuck on whatever was cached the very first time. */
 /* APP VERSION — bump this one number on every release. It feeds the version
    label on the home screen and the service-worker cache name. */
-const APP_VERSION = 38;
+const APP_VERSION = 40;
 document.addEventListener('DOMContentLoaded',()=>{const v=document.getElementById('appVersion');if(v)v.textContent='v'+APP_VERSION;});
 if ('serviceWorker' in navigator) {
   const swCode = `
@@ -845,8 +848,8 @@ const MYSTERY_SETS={
 };
 
 const TRANSLATIONS={
-  en:{brand:"Holy Rosary",title:"The Holy Rosary",subtitle:"Pray always, and do not lose heart",todayPrefix:"Today",deceasedLabel:"Pray for a Deceased Loved One",deceasedPlaceholder:"Name of Deceased (e.g. John)",genderMale:"He/Him",genderFemale:"She/Her",genderPlural:"They/Them",sectionDays:"Choose a Day",summaryPrayers:"Prayers of the Rosary",footer:"Hail Mary, full of grace, the Lord is with thee.",backBtn:"Days",beginBtn:"Begin the Rosary",compTitle:"Rosary Complete",compQuote:'"Through the Rosary, may we come to know and love Jesus more deeply, through the heart of His Mother."',doneBtn:"Return Home",backCtrl:"Back",homeCtrl:"Home",nextCtrl:"Next",finishCtrl:"Finish",daysNames:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],textSizeLabel:"Text",swipeHint:"Swipe left/right to navigate",resumeTitle:"Resume Active Rosary",resumeSub:"Step {step} of {total}",resumeBtn:"Resume",selectPrompt:"-- Select a Day --",intentionLabel:"Your Intention (optional)",intentionPlaceholder:"What are you praying for today?",intentionEyebrow:"I Offer This Rosary For",intentionTitle:"Your Intention",closeLabel:"Close",audioLabel:"Read aloud",autoLabel:"Auto-advance after reading",prayerSelectPrompt:"-- Select a Prayer --",intentionHint:"Optional. Type it here, then swipe or tap Next to continue."},
-  es:{brand:"Santo Rosario",title:"El Santo Rosario",subtitle:"Orad siempre, y no desaniméis",todayPrefix:"Hoy",deceasedLabel:"Rezar por un Ser Querido Difunto",deceasedPlaceholder:"Nombre del difunto (ej. Juan)",genderMale:"Él",genderFemale:"Ella",genderPlural:"Ellos",sectionDays:"Elige un Día",summaryPrayers:"Oraciones del Rosario",footer:"Dios te salve, María, llena eres de gracia, el Señor es contigo.",backBtn:"Días",beginBtn:"Comenzar el Rosario",compTitle:"Rosario Completado",compQuote:'"A través del Rosario, podamos conocer y amar más profundamente a Jesús, a través del corazón de su Madre."',doneBtn:"Volver al Inicio",backCtrl:"Atrás",homeCtrl:"Inicio",nextCtrl:"Siguiente",finishCtrl:"Terminar",daysNames:["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],textSizeLabel:"Texto",swipeHint:"Desliza a los lados para navegar",resumeTitle:"Continuar Rosario",resumeSub:"Paso {step} de {total}",resumeBtn:"Continuar",selectPrompt:"-- Selecciona un Día --",intentionLabel:"Tu Intención (opcional)",intentionPlaceholder:"¿Por qué intención rezas hoy?",intentionEyebrow:"Ofrezco Este Rosario Por",intentionTitle:"Tu Intención",closeLabel:"Cerrar",audioLabel:"Leer en voz alta",autoLabel:"Avanzar automáticamente al terminar",prayerSelectPrompt:"-- Selecciona una Oración --",intentionHint:"Opcional. Escríbela aquí y luego desliza o toca Siguiente."}
+  en:{brand:"Holy Rosary",title:"The Holy Rosary",subtitle:"Pray always, and do not lose heart",todayPrefix:"Today",deceasedLabel:"Pray for a Deceased Loved One",deceasedPlaceholder:"Name of Deceased (e.g. John)",genderMale:"He/Him",genderFemale:"She/Her",genderPlural:"They/Them",sectionDays:"Choose a Day",summaryPrayers:"Prayers of the Rosary",footer:"Hail Mary, full of grace, the Lord is with thee.",backBtn:"Days",beginBtn:"Begin the Rosary",compTitle:"Rosary Complete",compQuote:'"Through the Rosary, may we come to know and love Jesus more deeply, through the heart of His Mother."',doneBtn:"Return Home",backCtrl:"Back",homeCtrl:"Home",nextCtrl:"Next",finishCtrl:"Finish",daysNames:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],textSizeLabel:"Text",swipeHint:"Swipe left/right to navigate",resumeTitle:"Resume Active Rosary",resumeSub:"Step {step} of {total}",resumeBtn:"Resume",selectPrompt:"-- Select a Day --",intentionLabel:"Your Intention (optional)",intentionPlaceholder:"What are you praying for today?",intentionEyebrow:"I Offer This Rosary For",intentionTitle:"Your Intention",closeLabel:"Close",holyReminder:"Add holy day reminders to my calendar",audioLabel:"Read aloud",autoLabel:"Auto-advance after reading",prayerSelectPrompt:"-- Select a Prayer --",intentionHint:"Optional. Type it here, then swipe or tap Next to continue."},
+  es:{brand:"Santo Rosario",title:"El Santo Rosario",subtitle:"Orad siempre, y no desaniméis",todayPrefix:"Hoy",deceasedLabel:"Rezar por un Ser Querido Difunto",deceasedPlaceholder:"Nombre del difunto (ej. Juan)",genderMale:"Él",genderFemale:"Ella",genderPlural:"Ellos",sectionDays:"Elige un Día",summaryPrayers:"Oraciones del Rosario",footer:"Dios te salve, María, llena eres de gracia, el Señor es contigo.",backBtn:"Días",beginBtn:"Comenzar el Rosario",compTitle:"Rosario Completado",compQuote:'"A través del Rosario, podamos conocer y amar más profundamente a Jesús, a través del corazón de su Madre."',doneBtn:"Volver al Inicio",backCtrl:"Atrás",homeCtrl:"Inicio",nextCtrl:"Siguiente",finishCtrl:"Terminar",daysNames:["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],textSizeLabel:"Texto",swipeHint:"Desliza a los lados para navegar",resumeTitle:"Continuar Rosario",resumeSub:"Paso {step} de {total}",resumeBtn:"Continuar",selectPrompt:"-- Selecciona un Día --",intentionLabel:"Tu Intención (opcional)",intentionPlaceholder:"¿Por qué intención rezas hoy?",intentionEyebrow:"Ofrezco Este Rosario Por",intentionTitle:"Tu Intención",closeLabel:"Cerrar",holyReminder:"Añadir recordatorios de días de precepto a mi calendario",audioLabel:"Leer en voz alta",autoLabel:"Avanzar automáticamente al terminar",prayerSelectPrompt:"-- Selecciona una Oración --",intentionHint:"Opcional. Escríbela aquí y luego desliza o toca Siguiente."}
 };
 
 const DAY_SCHEDULE=[{nameIndex:0,key:"glorious"},{nameIndex:1,key:"joyful"},{nameIndex:2,key:"sorrowful"},{nameIndex:3,key:"glorious"},{nameIndex:4,key:"luminous"},{nameIndex:5,key:"sorrowful"},{nameIndex:6,key:"joyful"}];
@@ -984,6 +987,7 @@ function translateUI(){
   document.getElementById("ui-sectionDays").textContent=trans.sectionDays;
   document.getElementById("ui-summaryPrayers").textContent=trans.summaryPrayers;
   document.getElementById("ui-footer").textContent=trans.footer;
+  document.getElementById("ui-holyReminder").textContent=trans.holyReminder;
   document.getElementById("ui-backBtn").textContent=trans.backBtn;
   document.getElementById("beginBtn").textContent=trans.beginBtn;
   document.getElementById("ui-compTitle").textContent=trans.compTitle;
@@ -1065,13 +1069,61 @@ function closePrayerSheet(){
 }
 
 /* Feast of the Immaculate Conception — every December 8 (device's local date) */
+/* U.S. holy days of obligation for a given year.
+   Jan 1, Aug 15 and Nov 1 are not obligatory when they fall on a Saturday or Monday
+   (still solemnities). Ascension is transferred to the 7th Sunday of Easter (Easter + 42). */
+function holyDaysForYear(y){
+  const mk=(date,en,es,abr)=>({date:stripTime(date),en,es,obligatory:!(abr&&(date.getDay()===6||date.getDay()===1))});
+  return [
+    mk(new Date(y,0,1),"Solemnity of Mary, Mother of God","Solemnidad de Santa María, Madre de Dios",true),
+    mk(addDays(computeEaster(y),42),"Solemnity of the Ascension of the Lord","Solemnidad de la Ascensión del Señor",false),
+    mk(new Date(y,7,15),"Solemnity of the Assumption","Solemnidad de la Asunción",true),
+    mk(new Date(y,10,1),"Solemnity of All Saints","Solemnidad de Todos los Santos",true),
+    mk(new Date(y,11,8),"Solemnity of the Immaculate Conception","Solemnidad de la Inmaculada Concepción",false),
+    mk(new Date(y,11,25),"Christmas — The Nativity of the Lord","Navidad — Natividad del Señor",false)
+  ];
+}
+function getHolyDay(d){
+  const en=currentLang==="en",t=stripTime(d);
+  const f=holyDaysForYear(t.getFullYear()).find(x=>isSameDate(x.date,t));
+  if(!f) return "";
+  return (en?f.en:f.es)+(f.obligatory?(en?" · Holy Day of Obligation":" · Día de precepto"):"");
+}
+/* Calendar file with a reminder the morning before every holy day of obligation
+   (next 5 years). Opening it adds the events to the phone's Calendar, whose own alerts
+   then pop up like any text-message notification — no server needed. */
+function downloadHolyDayReminders(){
+  const en=currentLang==="en",pad=n=>String(n).padStart(2,"0");
+  const ymd=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate());
+  const today=stripTime(new Date()),y0=today.getFullYear();
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Holy Rosary App//Holy Days//EN","CALSCALE:GREGORIAN"];
+  for(let y=y0;y<=y0+5;y++){
+    holyDaysForYear(y).forEach(h=>{
+      if(!h.obligatory||h.date<today) return;
+      const nm=(en?h.en:h.es);
+      L.push("BEGIN:VEVENT","UID:holyday-"+ymd(h.date)+"@holy-rosary",
+        "DTSTAMP:"+ymd(today)+"T000000Z",
+        "DTSTART;VALUE=DATE:"+ymd(h.date),"DTEND;VALUE=DATE:"+ymd(addDays(h.date,1)),
+        "SUMMARY:"+(en?"Holy Day of Obligation: ":"Día de precepto: ")+nm.replace(/,/g,"\\,"),
+        "DESCRIPTION:"+(en?"Mass attendance is required. Reminder from the Holy Rosary app.":"Se requiere asistir a Misa. Recordatorio de la app Santo Rosario."),
+        "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+(en?"Tomorrow: ":"Mañana: ")+nm.replace(/,/g,"\\,"),"TRIGGER:-PT15H","END:VALARM",
+        "END:VEVENT");
+    });
+  }
+  L.push("END:VCALENDAR");
+  const blob=new Blob([L.join("\r\n")],{type:"text/calendar;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="holy-days-of-obligation.ics";
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
 function isImmaculateConceptionDay(){const d=new Date();return d.getMonth()===11&&d.getDate()===8;}
 function renderHome(){
   const trans=TRANSLATIONS[currentLang];
   const fn=document.getElementById("feastNote");
   if(fn){
-    fn.classList.toggle("hidden",!isImmaculateConceptionDay());
-    fn.textContent=currentLang==="en"?"✦ Feast of the Immaculate Conception ✦":"✦ Fiesta de la Inmaculada Concepción ✦";
+    const now=new Date(),h=getHolyDay(now),tm=h?"":getHolyDay(addDays(now,1));
+    fn.classList.toggle("hidden",!(h||tm));
+    if(h) fn.textContent="✦ "+h+" ✦";
+    else if(tm) fn.textContent=(currentLang==="en"?"Tomorrow: ":"Mañana: ")+tm;
   }
   const dayName=trans.daysNames[currentDayIndex];
   const mysterySet=MYSTERY_SETS[currentLang][DAY_SCHEDULE[currentDayIndex].key];
@@ -1857,6 +1909,7 @@ document.getElementById("beginBtn").addEventListener("click",()=>{
   renderStep();
 });
 
+document.getElementById("holyReminderBtn").addEventListener("click",downloadHolyDayReminders);
 document.getElementById("speakBtn").addEventListener("click",()=>{
   audioOn=!audioOn;saveAudioPrefs();refreshAudioButtons();
   if(audioOn) speakStep(); else stopSpeech();
