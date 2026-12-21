@@ -650,6 +650,9 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
         <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">☾</button>
         <button class="icon-btn" id="langBtn" aria-label="Language">ES</button>
         <button class="icon-btn" id="infoBtn" aria-label="Prayers of the Rosary">i</button>
+        <button class="icon-btn" id="shareTopBtn" aria-label="Share the app">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+        </button>
         <button class="icon-btn" id="settingsBtn" aria-label="Rosary settings">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
@@ -877,7 +880,7 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
    of being stuck on whatever was cached the very first time. */
 /* APP VERSION — bump this one number on every release. It feeds the version
    label on the home screen and the service-worker cache name. */
-const APP_VERSION = 43;
+const APP_VERSION = 44;
 document.addEventListener('DOMContentLoaded',()=>{const v=document.getElementById('appVersion');if(v)v.textContent='v'+APP_VERSION;});
 /* Offline support: sw.js must sit next to this page (see README). The version in the
    query string makes the browser fetch a fresh service worker on every release. */
@@ -1085,7 +1088,7 @@ function translateUI(){
   document.getElementById("ui-holyReminder").textContent=trans.holyReminder;
   [["ui-voiceHome","voiceHome"],["ui-voicePill","voicePill"],["voiceTitle","voiceTitle"],["ui-voiceLabel","voiceLabel"],["ui-rateLabel","rateLabel"],["ui-voiceTest","voiceTest"],["ui-voiceNote","voiceNote"],["historyTitle","historyTitle"],["ui-shareBtn","shareBtn"]].forEach(([id,k])=>{const el=document.getElementById(id);if(el)el.textContent=trans[k];});
   if(typeof populateVoices==="function") populateVoices();
-  try{ document.getElementById("settingsBtn").setAttribute("aria-label",SET_T[currentLang].title); }catch(e){}
+  try{ document.getElementById("settingsBtn").setAttribute("aria-label",SET_T[currentLang].title); document.getElementById("shareTopBtn").setAttribute("aria-label",SHARE_T[currentLang].title); }catch(e){}
   document.getElementById("ui-backBtn").textContent=trans.backBtn;
   document.getElementById("beginBtn").textContent=trans.beginBtn;
   document.getElementById("ui-compTitle").textContent=trans.compTitle;
@@ -2153,6 +2156,7 @@ function renderShareGrid(){
 function openShare(){renderShareGrid();document.getElementById("shareSheet").classList.remove("hidden");document.body.style.overflow="hidden";}
 function closeShare(){const sh=document.getElementById("shareSheet");if(sh.classList.contains("hidden"))return;sh.classList.add("hidden");document.body.style.overflow="";}
 document.getElementById("shareBtn").addEventListener("click",openShare);
+document.getElementById("shareTopBtn").addEventListener("click",openShare);
 document.getElementById("shareCloseBtn").addEventListener("click",closeShare);
 document.getElementById("shareBackdrop").addEventListener("click",closeShare);
 document.getElementById("shareGrid").addEventListener("click",e=>{
