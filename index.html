@@ -16,7 +16,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap"></noscript>
 <style>
 :root{
   --ink:#3A3550;
@@ -301,6 +302,57 @@ h1.title{font-family:'Fraunces',serif;font-weight:500;font-size:27px;letter-spac
 
 .reminder-link{display:block;margin:22px auto 0;background:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:500;color:var(--gold-text);cursor:pointer}
 .reminder-link:active{transform:scale(.97)}
+
+/* ---- v41: progress bar, smoother motion, compact home, history, voice, share ---- */
+.prog-bar{height:4px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 2px 6px}
+.prog-fill{height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .45s cubic-bezier(.22,.8,.25,1)}
+.slide-out-left{animation:slideOutLeft .2s forwards cubic-bezier(.4,0,1,1)}
+.slide-in-right{animation:slideInRight .3s forwards cubic-bezier(.22,.8,.25,1)}
+.slide-out-right{animation:slideOutRight .2s forwards cubic-bezier(.4,0,1,1)}
+.slide-in-left{animation:slideInLeft .3s forwards cubic-bezier(.22,.8,.25,1)}
+@keyframes slideOutLeft{from{transform:none;opacity:1}to{transform:translateX(-34px) scale(.985);opacity:0}}
+@keyframes slideInRight{from{transform:translateX(34px) scale(.985);opacity:0}to{transform:none;opacity:1}}
+@keyframes slideOutRight{from{transform:none;opacity:1}to{transform:translateX(34px) scale(.985);opacity:0}}
+@keyframes slideInLeft{from{transform:translateX(-34px) scale(.985);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.slide-out-left,.slide-in-right,.slide-out-right,.slide-in-left{animation-duration:.01s}}
+.bead-pulse{filter:drop-shadow(0 0 3px rgba(var(--gold-rgb),.75))}
+.step-title{text-wrap:balance}
+.step-body{text-wrap:pretty}
+.step-body.dropcap::first-letter{font-size:1.5em;font-weight:600;color:var(--gold-text);line-height:1}
+.step-body strong{letter-spacing:.005em}
+.prep-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:var(--shadow-soft);padding:14px 16px;margin-top:14px;text-align:left}
+.prep-card .intention-card,.prep-card .deceased-option-card{border:0;box-shadow:none;background:none;padding:0;margin:0;border-radius:0}
+.prep-sep{height:1px;background:var(--line);margin:12px 0}
+.prep-card .section-label{display:block;text-align:left;margin:0 0 8px}
+.prep-card .section-label::before,.prep-card .section-label::after{display:none}
+.streak-card{cursor:pointer}
+.streak-hist{font-family:'Inter',sans-serif;font-size:10.5px;letter-spacing:.06em;color:var(--gold-text);margin-top:8px;opacity:.85}
+.hist-nav{display:flex;align-items:center;justify-content:space-between;margin:2px 0 10px}
+.hist-nav button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink-deep);font-size:18px;cursor:pointer}
+.hist-month{font-family:'Fraunces',serif;font-size:18px;color:var(--ink-deep);text-transform:capitalize}
+.hist-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.hist-dow{font-family:'Inter',sans-serif;font-size:10.5px;color:var(--ink);opacity:.5;padding-bottom:2px}
+.hist-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;font-family:'Inter',sans-serif;font-size:13px;color:var(--ink)}
+.hist-day.done{background:var(--gold);color:var(--white);font-weight:600}
+.hist-day.today{box-shadow:0 0 0 2px var(--gold)}
+.hist-stats{font-family:'Inter',sans-serif;font-size:13px;color:var(--ink);text-align:center;margin-top:14px;opacity:.8}
+#rateRange{width:100%;accent-color:var(--gold)}
+.voice-note{font-family:'Inter',sans-serif;font-size:12px;line-height:1.5;color:var(--ink);opacity:.6;margin:14px 0 0}
+.begin-btn.secondary{background:transparent;color:var(--gold-text);border:1.5px solid var(--gold);margin-top:14px}
+.home-links{display:flex;flex-direction:column;align-items:center;gap:0}
+.home-links .reminder-link{margin-top:12px}
+.font-btn.voice-btn{font-size:12px;font-weight:600;letter-spacing:.02em;border-left:1px solid var(--line);margin-left:2px;padding-left:9px}
+.set-group-title{font-family:'Inter',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);opacity:.55;margin:18px 0 8px}
+.set-group-title:first-child{margin-top:4px}
+.set-opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;cursor:pointer;background:var(--surface)}
+.set-opt.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.set-opt input{margin-top:4px;accent-color:var(--gold)}
+.set-opt b{display:block;font-family:'Inter',sans-serif;font-size:14.5px;font-weight:600;color:var(--ink-deep);margin-bottom:2px}
+.set-opt span{font-family:'Inter',sans-serif;font-size:12.5px;line-height:1.4;color:var(--ink);opacity:.75}
+.set-check{display:flex;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line);font-family:'Inter',sans-serif;font-size:14px;color:var(--ink-deep);cursor:pointer}
+.set-check input{width:18px;height:18px;accent-color:var(--gold);flex:none}
+.set-check select{margin-left:auto;font-family:'Inter',sans-serif;font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink-deep)}
+.set-note{font-family:'Inter',sans-serif;font-size:12px;color:var(--ink);opacity:.6;margin:16px 0 4px;text-align:center}
 footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px;color:var(--ink);opacity:.5;margin-top:28px;font-style:italic}
 
 /* Overview Screen */
@@ -593,6 +645,9 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
         <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">☾</button>
         <button class="icon-btn" id="langBtn" aria-label="Language">ES</button>
         <button class="icon-btn" id="infoBtn" aria-label="Prayers of the Rosary">i</button>
+        <button class="icon-btn" id="settingsBtn" aria-label="Rosary settings">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
       </div>
     </header>
 
@@ -625,13 +680,13 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
       <!-- Resume Active Session Banner (if saved) -->
       <div id="resumeContainer"></div>
 
-      <!-- Prayer Intention -->
+      <div class="prep-card">
       <div class="intention-card">
         <label class="intention-label" for="intentionText" id="ui-intentionLabel">Your Intention (optional)</label>
         <textarea id="intentionText" rows="2" placeholder="What are you praying for today?"></textarea>
       </div>
 
-      <!-- Deceased Loved One Option -->
+      <div class="prep-sep"></div>
       <div class="deceased-option-card">
         <label class="deceased-checkbox-label">
           <input type="checkbox" id="dedicateDeceased"> <span id="ui-deceasedLabel">Pray for a Deceased Loved One</span>
@@ -646,10 +701,11 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
         </div>
       </div>
 
-      <!-- "Choose a Day" Dropdown Menu -->
+      <div class="prep-sep"></div>
       <div class="section-label" id="ui-sectionDays">Choose a Day</div>
       <div class="day-dropdown-container">
         <select class="day-dropdown" id="daySelect"></select>
+      </div>
       </div>
 
       <div class="prayers-card">
@@ -658,7 +714,10 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
         <div class="prayer-display hidden" id="prayerDisplay"></div>
       </div>
 
-      <button class="reminder-link" id="holyReminderBtn" type="button">🔔 <span id="ui-holyReminder">Add holy day reminders to my calendar</span></button>
+      <div class="home-links">
+        <button class="reminder-link" id="voiceHomeBtn" type="button">🔊 <span id="ui-voiceHome">Voice &amp; speed</span></button>
+        <button class="reminder-link" id="holyReminderBtn" type="button">🔔 <span id="ui-holyReminder">Add holy day reminders to my calendar</span></button>
+      </div>
       <footer class="home-foot" id="ui-footer">Hail Mary, full of grace, the Lord is with thee.</footer>
     </main>
   </div>
@@ -685,11 +744,12 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
           <span class="font-scaler-label" id="ui-textSizeLabel">Text</span>
           <button class="font-btn" id="fontDownBtn" aria-label="Decrease font size">A-</button>
           <button class="font-btn" id="fontUpBtn" aria-label="Increase font size">A+</button>
+          <button class="font-btn voice-btn" id="voiceBtn" aria-label="Voice settings"><span id="ui-voicePill">Voice</span></button>
         </div>
       </div>
 
       <div class="bead-track-holder">
-        <div class="bead-track" id="beadTrack"></div>
+        <div class="prog-bar" id="progBar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div class="prog-fill" id="progFill"></div></div>
         <div class="progress-text" id="progressText">Step 1 of 1</div>
       </div>
 
@@ -733,12 +793,54 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
       </div>
       <h2 id="ui-compTitle">Rosary Complete</h2>
       <p id="ui-compQuote">"Through the Rosary, may we come to know and love Jesus more deeply, through the heart of His Mother."</p>
+      <button class="begin-btn secondary" id="shareBtn" style="max-width:280px;"><span id="ui-shareBtn">Share the App</span></button>
       <button class="begin-btn" id="doneBtn" style="max-width:280px;">Return Home</button>
     </div>
   </div>
 
 </div>
 
+<div class="prayer-sheet hidden" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="prayer-sheet-backdrop" id="settingsBackdrop"></div>
+  <div class="prayer-sheet-panel">
+    <div class="sheet-head">
+      <span class="sheet-title" id="settingsTitle">Rosary Settings</span>
+      <button class="sheet-close" id="settingsCloseBtn" aria-label="Close">✕</button>
+    </div>
+    <div class="sheet-body" id="settingsBody"></div>
+  </div>
+</div>
+<div class="prayer-sheet hidden" id="voiceSheet" role="dialog" aria-modal="true" aria-labelledby="voiceTitle">
+  <div class="prayer-sheet-backdrop" id="voiceBackdrop"></div>
+  <div class="prayer-sheet-panel">
+    <div class="sheet-head">
+      <span class="sheet-title" id="voiceTitle">Voice &amp; Speed</span>
+      <button class="sheet-close" id="voiceCloseBtn" aria-label="Close">✕</button>
+    </div>
+    <div class="sheet-body">
+      <label class="prayers-card-label" id="ui-voiceLabel" for="voiceSelect">Voice</label>
+      <select class="day-dropdown" id="voiceSelect"></select>
+      <label class="prayers-card-label" style="margin-top:18px" for="rateRange"><span id="ui-rateLabel">Speed</span> <span id="rateVal"></span></label>
+      <input type="range" id="rateRange" min="0.6" max="1.2" step="0.05">
+      <button class="begin-btn" id="voiceTestBtn" type="button"><span id="ui-voiceTest">Test voice</span></button>
+      <p class="voice-note" id="ui-voiceNote"></p>
+    </div>
+  </div>
+</div>
+<div class="prayer-sheet hidden" id="historySheet" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+  <div class="prayer-sheet-backdrop" id="historyBackdrop"></div>
+  <div class="prayer-sheet-panel">
+    <div class="sheet-head">
+      <span class="sheet-title" id="historyTitle">Prayer History</span>
+      <button class="sheet-close" id="historyCloseBtn" aria-label="Close">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="hist-nav"><button id="histPrev" aria-label="Previous month">‹</button><span class="hist-month" id="histMonth"></span><button id="histNext" aria-label="Next month">›</button></div>
+      <div class="hist-grid" id="histGrid"></div>
+      <div class="hist-stats" id="histStats"></div>
+    </div>
+  </div>
+</div>
 <div class="prayer-sheet hidden" id="prayerSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="prayer-sheet-backdrop" id="sheetBackdrop"></div>
   <div class="prayer-sheet-panel">
@@ -760,36 +862,14 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
    of being stuck on whatever was cached the very first time. */
 /* APP VERSION — bump this one number on every release. It feeds the version
    label on the home screen and the service-worker cache name. */
-const APP_VERSION = 40;
+const APP_VERSION = 42;
 document.addEventListener('DOMContentLoaded',()=>{const v=document.getElementById('appVersion');if(v)v.textContent='v'+APP_VERSION;});
+/* Offline support: sw.js must sit next to this page (see README). The version in the
+   query string makes the browser fetch a fresh service worker on every release. */
 if ('serviceWorker' in navigator) {
-  const swCode = `
-    const CACHE_NAME = 'rosary-v${APP_VERSION}';
-    self.addEventListener('install', e => {
-      self.skipWaiting();
-      e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(['./'])));
-    });
-    self.addEventListener('activate', e => {
-      e.waitUntil(
-        caches.keys().then(keys => Promise.all(
-          keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))
-        )).then(() => self.clients.claim())
-      );
-    });
-    self.addEventListener('fetch', e => {
-      e.respondWith(
-        fetch(e.request)
-          .then(res => {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then(c => c.put(e.request, copy));
-            return res;
-          })
-          .catch(() => caches.match(e.request))
-      );
-    });
-  `;
-  const blob = new Blob([swCode], { type: 'application/javascript' });
-  navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('sw.js?v='+APP_VERSION).catch(()=>{});
+  });
 }
 
 let currentLang="en";
@@ -848,8 +928,8 @@ const MYSTERY_SETS={
 };
 
 const TRANSLATIONS={
-  en:{brand:"Holy Rosary",title:"The Holy Rosary",subtitle:"Pray always, and do not lose heart",todayPrefix:"Today",deceasedLabel:"Pray for a Deceased Loved One",deceasedPlaceholder:"Name of Deceased (e.g. John)",genderMale:"He/Him",genderFemale:"She/Her",genderPlural:"They/Them",sectionDays:"Choose a Day",summaryPrayers:"Prayers of the Rosary",footer:"Hail Mary, full of grace, the Lord is with thee.",backBtn:"Days",beginBtn:"Begin the Rosary",compTitle:"Rosary Complete",compQuote:'"Through the Rosary, may we come to know and love Jesus more deeply, through the heart of His Mother."',doneBtn:"Return Home",backCtrl:"Back",homeCtrl:"Home",nextCtrl:"Next",finishCtrl:"Finish",daysNames:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],textSizeLabel:"Text",swipeHint:"Swipe left/right to navigate",resumeTitle:"Resume Active Rosary",resumeSub:"Step {step} of {total}",resumeBtn:"Resume",selectPrompt:"-- Select a Day --",intentionLabel:"Your Intention (optional)",intentionPlaceholder:"What are you praying for today?",intentionEyebrow:"I Offer This Rosary For",intentionTitle:"Your Intention",closeLabel:"Close",holyReminder:"Add holy day reminders to my calendar",audioLabel:"Read aloud",autoLabel:"Auto-advance after reading",prayerSelectPrompt:"-- Select a Prayer --",intentionHint:"Optional. Type it here, then swipe or tap Next to continue."},
-  es:{brand:"Santo Rosario",title:"El Santo Rosario",subtitle:"Orad siempre, y no desaniméis",todayPrefix:"Hoy",deceasedLabel:"Rezar por un Ser Querido Difunto",deceasedPlaceholder:"Nombre del difunto (ej. Juan)",genderMale:"Él",genderFemale:"Ella",genderPlural:"Ellos",sectionDays:"Elige un Día",summaryPrayers:"Oraciones del Rosario",footer:"Dios te salve, María, llena eres de gracia, el Señor es contigo.",backBtn:"Días",beginBtn:"Comenzar el Rosario",compTitle:"Rosario Completado",compQuote:'"A través del Rosario, podamos conocer y amar más profundamente a Jesús, a través del corazón de su Madre."',doneBtn:"Volver al Inicio",backCtrl:"Atrás",homeCtrl:"Inicio",nextCtrl:"Siguiente",finishCtrl:"Terminar",daysNames:["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],textSizeLabel:"Texto",swipeHint:"Desliza a los lados para navegar",resumeTitle:"Continuar Rosario",resumeSub:"Paso {step} de {total}",resumeBtn:"Continuar",selectPrompt:"-- Selecciona un Día --",intentionLabel:"Tu Intención (opcional)",intentionPlaceholder:"¿Por qué intención rezas hoy?",intentionEyebrow:"Ofrezco Este Rosario Por",intentionTitle:"Tu Intención",closeLabel:"Cerrar",holyReminder:"Añadir recordatorios de días de precepto a mi calendario",audioLabel:"Leer en voz alta",autoLabel:"Avanzar automáticamente al terminar",prayerSelectPrompt:"-- Selecciona una Oración --",intentionHint:"Opcional. Escríbela aquí y luego desliza o toca Siguiente."}
+  en:{brand:"Holy Rosary",title:"The Holy Rosary",subtitle:"Pray always, and do not lose heart",todayPrefix:"Today",deceasedLabel:"Pray for a Deceased Loved One",deceasedPlaceholder:"Name of Deceased (e.g. John)",genderMale:"He/Him",genderFemale:"She/Her",genderPlural:"They/Them",sectionDays:"Choose a Day",summaryPrayers:"Prayers of the Rosary",footer:"Hail Mary, full of grace, the Lord is with thee.",backBtn:"Days",beginBtn:"Begin the Rosary",compTitle:"Rosary Complete",compQuote:'"Through the Rosary, may we come to know and love Jesus more deeply, through the heart of His Mother."',doneBtn:"Return Home",backCtrl:"Back",homeCtrl:"Home",nextCtrl:"Next",finishCtrl:"Finish",daysNames:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],textSizeLabel:"Text",swipeHint:"Swipe left/right to navigate",resumeTitle:"Resume Active Rosary",resumeSub:"Step {step} of {total}",resumeBtn:"Resume",selectPrompt:"-- Select a Day --",intentionLabel:"Your Intention (optional)",intentionPlaceholder:"What are you praying for today?",intentionEyebrow:"I Offer This Rosary For",intentionTitle:"Your Intention",closeLabel:"Close",voiceTitle:"Voice & Speed",voiceLabel:"Voice",rateLabel:"Speed",voiceAuto:"Automatic (best available)",voiceTest:"Test voice",voiceHome:"Voice & speed",voicePill:"Voice",voiceNote:"Better voices (Enhanced or Premium) appear in this list after you download them in your phone's accessibility or speech settings.",historyTitle:"Prayer History",historyLink:"View history ›",histStatsText:"{m} this month · {t} total",shareBtn:"Share the App",shareText:"I just prayed the Rosary. Pray with me:",linkCopied:"Link copied ✓",sampleText:"Hail Mary, full of grace, the Lord is with thee.",openingPrayers:"Opening Prayers",closingPrayers:"Closing Prayers",decadeWord:"Decade",holyReminder:"Add holy day reminders to my calendar",audioLabel:"Read aloud",autoLabel:"Auto-advance after reading",prayerSelectPrompt:"-- Select a Prayer --",intentionHint:"Optional. Type it here, then swipe or tap Next to continue."},
+  es:{brand:"Santo Rosario",title:"El Santo Rosario",subtitle:"Orad siempre, y no desaniméis",todayPrefix:"Hoy",deceasedLabel:"Rezar por un Ser Querido Difunto",deceasedPlaceholder:"Nombre del difunto (ej. Juan)",genderMale:"Él",genderFemale:"Ella",genderPlural:"Ellos",sectionDays:"Elige un Día",summaryPrayers:"Oraciones del Rosario",footer:"Dios te salve, María, llena eres de gracia, el Señor es contigo.",backBtn:"Días",beginBtn:"Comenzar el Rosario",compTitle:"Rosario Completado",compQuote:'"A través del Rosario, podamos conocer y amar más profundamente a Jesús, a través del corazón de su Madre."',doneBtn:"Volver al Inicio",backCtrl:"Atrás",homeCtrl:"Inicio",nextCtrl:"Siguiente",finishCtrl:"Terminar",daysNames:["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"],textSizeLabel:"Texto",swipeHint:"Desliza a los lados para navegar",resumeTitle:"Continuar Rosario",resumeSub:"Paso {step} de {total}",resumeBtn:"Continuar",selectPrompt:"-- Selecciona un Día --",intentionLabel:"Tu Intención (opcional)",intentionPlaceholder:"¿Por qué intención rezas hoy?",intentionEyebrow:"Ofrezco Este Rosario Por",intentionTitle:"Tu Intención",closeLabel:"Cerrar",voiceTitle:"Voz y velocidad",voiceLabel:"Voz",rateLabel:"Velocidad",voiceAuto:"Automática (la mejor disponible)",voiceTest:"Probar voz",voiceHome:"Voz y velocidad",voicePill:"Voz",voiceNote:"Las mejores voces (Mejoradas o Premium) aparecen en esta lista después de descargarlas en los ajustes de accesibilidad o voz de tu teléfono.",historyTitle:"Historial de oración",historyLink:"Ver historial ›",histStatsText:"{m} este mes · {t} en total",shareBtn:"Compartir la app",shareText:"Acabo de rezar el Rosario. Reza conmigo:",linkCopied:"Enlace copiado ✓",sampleText:"Dios te salve, María, llena eres de gracia, el Señor es contigo.",openingPrayers:"Oraciones Iniciales",closingPrayers:"Oraciones Finales",decadeWord:"Década",holyReminder:"Añadir recordatorios de días de precepto a mi calendario",audioLabel:"Leer en voz alta",autoLabel:"Avanzar automáticamente al terminar",prayerSelectPrompt:"-- Selecciona una Oración --",intentionHint:"Opcional. Escríbela aquí y luego desliza o toca Siguiente."}
 };
 
 const DAY_SCHEDULE=[{nameIndex:0,key:"glorious"},{nameIndex:1,key:"joyful"},{nameIndex:2,key:"sorrowful"},{nameIndex:3,key:"glorious"},{nameIndex:4,key:"luminous"},{nameIndex:5,key:"sorrowful"},{nameIndex:6,key:"joyful"}];
@@ -988,6 +1068,9 @@ function translateUI(){
   document.getElementById("ui-summaryPrayers").textContent=trans.summaryPrayers;
   document.getElementById("ui-footer").textContent=trans.footer;
   document.getElementById("ui-holyReminder").textContent=trans.holyReminder;
+  [["ui-voiceHome","voiceHome"],["ui-voicePill","voicePill"],["voiceTitle","voiceTitle"],["ui-voiceLabel","voiceLabel"],["ui-rateLabel","rateLabel"],["ui-voiceTest","voiceTest"],["ui-voiceNote","voiceNote"],["historyTitle","historyTitle"],["ui-shareBtn","shareBtn"]].forEach(([id,k])=>{const el=document.getElementById(id);if(el)el.textContent=trans[k];});
+  if(typeof populateVoices==="function") populateVoices();
+  try{ document.getElementById("settingsBtn").setAttribute("aria-label",SET_T[currentLang].title); }catch(e){}
   document.getElementById("ui-backBtn").textContent=trans.backBtn;
   document.getElementById("beginBtn").textContent=trans.beginBtn;
   document.getElementById("ui-compTitle").textContent=trans.compTitle;
@@ -1251,10 +1334,12 @@ function renderStreak(){
     <div class="streak-card">
       <div class="streak-count">${streakLabel}</div>
       <div class="streak-dots">${dotsHtml}</div>
+      <div class="streak-hist">${trans.historyLink}</div>
     </div>
   ` : `
     <div class="streak-card">
       <div class="streak-dots">${dotsHtml}</div>
+      <div class="streak-hist">${trans.historyLink}</div>
     </div>
   `;
 }
@@ -1326,6 +1411,28 @@ function openOverview(e){
   showScreen("overview");
 }
 
+/* ============ ROSARY VERSION (full / traditional short / custom) ============ */
+const SHORT_OFF=["prep","contrition","ejac","litany","memorare","michael"];
+function loadRosarySettings(){
+  try{const x=JSON.parse(localStorage.getItem("rosary_settings"));if(x&&x.mode) return Object.assign({mode:"full",custom:{},decades:5},x);}catch(e){}
+  return {mode:"full",custom:{},decades:5};
+}
+let rosarySettings=loadRosarySettings();
+function saveRosarySettings(){try{localStorage.setItem("rosary_settings",JSON.stringify(rosarySettings));}catch(e){}}
+function partEnabled(k){
+  const m=rosarySettings.mode;
+  if(m==="full") return true;
+  if(m==="short") return !SHORT_OFF.includes(k);
+  return rosarySettings.custom[k]!==false;
+}
+function decadeTotal(){return Math.max(1,...sequence.map(x=>x.decade||0));}
+function applyRosaryVersion(o){
+  const n=rosarySettings.mode==="custom"?Math.min(5,Math.max(1,rosarySettings.decades|0)):5;
+  let out=o.filter(x=>!(x.decade&&x.decade>n)&&(!x.part||partEnabled(x.part)));
+  if(out.length<1) out=o;               /* never leave the person with an empty rosary */
+  out.forEach(x=>{if(x.type==="mystery") x.total=n;});
+  return out;
+}
 function buildSequence(e,t){
   const r=MYSTERY_SETS[currentLang][e],o=[];
   const dedicate=document.getElementById("dedicateDeceased").checked;
@@ -1344,14 +1451,14 @@ function buildSequence(e,t){
   }
   const pSource=PRAYERS[currentLang];
 
-  o.push({type:"text",eyebrow:currentLang==="en"?"Begin":"Comenzar",title:currentLang==="en"?"Sign of the Cross":"Señal de la Cruz",body:pSource.signOfCross,bead:"big"});
-  o.push({type:"text",eyebrow:currentLang==="en"?"Before You Begin":"Antes de Comenzar",title:currentLang==="en"?"Preparatory Prayer":"Oración Preparatoria",body:pSource.preparatory,bead:"big"});
+  o.push({type:"text",eyebrow:currentLang==="en"?"Begin":"Comenzar",title:currentLang==="en"?"Sign of the Cross":"Señal de la Cruz",body:pSource.signOfCross,bead:"big",part:"cross"});
+  o.push({type:"text",eyebrow:currentLang==="en"?"Before You Begin":"Antes de Comenzar",title:currentLang==="en"?"Preparatory Prayer":"Oración Preparatoria",body:pSource.preparatory,bead:"big",part:"prep"});
 
   intentionValue=document.getElementById("intentionText").value.trim();
   persistIntention();
-  o.push({type:"intention",eyebrow:TRANSLATIONS[currentLang].intentionEyebrow,title:TRANSLATIONS[currentLang].intentionTitle,body:"",bead:"big"});
+  o.push({type:"intention",eyebrow:TRANSLATIONS[currentLang].intentionEyebrow,title:TRANSLATIONS[currentLang].intentionTitle,body:"",bead:"big",part:"intention"});
 
-  o.push({type:"text",eyebrow:currentLang==="en"?"Preparing the Soul":"Preparación del Alma",title:currentLang==="en"?"Act of Contrition":"Acto de Contrición",body:pSource.actOfContrition,bead:"big"});
+  o.push({type:"text",eyebrow:currentLang==="en"?"Preparing the Soul":"Preparación del Alma",title:currentLang==="en"?"Act of Contrition":"Acto de Contrición",body:pSource.actOfContrition,bead:"big",part:"contrition"});
 
   if(dedicate){
     let deProfundisText="";
@@ -1363,45 +1470,45 @@ function buildSequence(e,t){
     o.push({type:"text",eyebrow:currentLang==="en"?"Prayer for the Departed":"Oración por los Difuntos",title:"De Profundis (Psalm 130 / Salmo 129)",body:deProfundisText,bead:"big"});
   }
 
-  o.push({type:"text",eyebrow:currentLang==="en"?"A Short Aspiration":"Jaculatoria Corta",title:currentLang==="en"?"Ejaculatory Prayer":"Jaculatoria",body:pSource.ejaculation,bead:"small"});
-  o.push({type:"text",eyebrow:currentLang==="en"?"On the Crucifix":"En el Crucifijo",title:currentLang==="en"?"Apostles' Creed":"Credo de los Apóstoles",body:pSource.apostlesCreed,bead:"big"});
-  o.push({type:"text",eyebrow:currentLang==="en"?"First Bead":"Primera Cuenta",title:currentLang==="en"?"Our Father":"Padrenuestro",body:pSource.ourFather,bead:"big"});
+  o.push({type:"text",eyebrow:currentLang==="en"?"A Short Aspiration":"Jaculatoria Corta",title:currentLang==="en"?"Ejaculatory Prayer":"Jaculatoria",body:pSource.ejaculation,bead:"small",part:"ejac"});
+  o.push({type:"text",eyebrow:currentLang==="en"?"On the Crucifix":"En el Crucifijo",title:currentLang==="en"?"Apostles' Creed":"Credo de los Apóstoles",body:pSource.apostlesCreed,bead:"big",part:"creed"});
+  o.push({type:"text",eyebrow:currentLang==="en"?"First Bead":"Primera Cuenta",title:currentLang==="en"?"Our Father":"Padrenuestro",body:pSource.ourFather,bead:"big",part:"intro"});
 
   for(let e=1;e<=3;e++){
-    o.push({type:"text",eyebrow:currentLang==="en"?`Hail Mary ${e} of 3 — for ${["Faith","Hope","Charity"][e-1]}`:`Avemaría ${e} de 3 — por la ${["Fe","Esperanza","Caridad"][e-1]}`,title:currentLang==="en"?"Hail Mary":"Avemaría",body:pSource.hailMary,bead:"small"});
+    o.push({type:"text",eyebrow:currentLang==="en"?`Hail Mary ${e} of 3 — for ${["Faith","Hope","Charity"][e-1]}`:`Avemaría ${e} de 3 — por la ${["Fe","Esperanza","Caridad"][e-1]}`,title:currentLang==="en"?"Hail Mary":"Avemaría",body:pSource.hailMary,bead:"small",part:"intro"});
   }
 
   if(dedicate){
     let reqText=currentLang==="es"?"Dale, Señor, el descanso eterno, y brille para "+obj+" la luz perpetua. Que descanse en paz. Amén.":"Eternal rest grant unto "+name+", O Lord, and let perpetual light shine upon "+obj+". May "+subj+" rest in peace. Amen.";
-    o.push({type:"text",eyebrow:currentLang==="en"?"Before the Decades — Eternal Rest":"Antes de las Décadas — Descanso Eterno",title:currentLang==="en"?"Eternal Rest (Requiem Aeternam)":"Descanso Eterno (Requiem Aeternam)",body:reqText,bead:"big"});
+    o.push({type:"text",eyebrow:currentLang==="en"?"Before the Decades — Eternal Rest":"Antes de las Décadas — Descanso Eterno",title:currentLang==="en"?"Eternal Rest (Requiem Aeternam)":"Descanso Eterno (Requiem Aeternam)",body:reqText,bead:"big",part:"intro"});
   }else{
-    o.push({type:"text",eyebrow:currentLang==="en"?"Before the Decades":"Antes de las Décadas",title:currentLang==="en"?"Glory Be":"Gloria al Padre",body:pSource.gloryBe,bead:"big"});
+    o.push({type:"text",eyebrow:currentLang==="en"?"Before the Decades":"Antes de las Décadas",title:currentLang==="en"?"Glory Be":"Gloria al Padre",body:pSource.gloryBe,bead:"big",part:"intro"});
   }
 
 
   r.items.forEach((e,t)=>{
-    o.push({type:"mystery",decade:t+1,total:5,eyebrow:currentLang==="en"?`${ordinal(t+1)} Mystery`:`${t+1}º Misterio`,title:e.title,fruit:e.fruit,body:e.med,bead:"big",mysteryIndex:t});
-    o.push({type:"text",eyebrow:currentLang==="en"?`Decade ${t+1} — Our Father`:`Década ${t+1} — Padrenuestro`,title:currentLang==="en"?"Our Father":"Padrenuestro",body:pSource.ourFather,bead:"big",decade:t+1,mysteryIndex:t});
+    o.push({type:"mystery",decade:t+1,total:5,eyebrow:currentLang==="en"?`${ordinal(t+1)} Mystery`:`${t+1}º Misterio`,title:e.title,fruit:e.fruit,body:e.med,bead:"big",mysteryIndex:t,part:"mystery"});
+    o.push({type:"text",eyebrow:currentLang==="en"?`Decade ${t+1} — Our Father`:`Década ${t+1} — Padrenuestro`,title:currentLang==="en"?"Our Father":"Padrenuestro",body:pSource.ourFather,bead:"big",decade:t+1,mysteryIndex:t,part:"dOurFather"});
     for(let i=1;i<=10;i++){
-      o.push({type:"text",eyebrow:currentLang==="en"?`Decade ${t+1} — Hail Mary ${i} of 10`:`Década ${t+1} — Avemaría ${i} de 10`,title:currentLang==="en"?"Hail Mary":"Avemaría",body:pSource.hailMary,bead:"small",decade:t+1,mysteryIndex:t,hailMaryNum:i});
+      o.push({type:"text",eyebrow:currentLang==="en"?`Decade ${t+1} — Hail Mary ${i} of 10`:`Década ${t+1} — Avemaría ${i} de 10`,title:currentLang==="en"?"Hail Mary":"Avemaría",body:pSource.hailMary,bead:"small",decade:t+1,mysteryIndex:t,hailMaryNum:i,part:"dHailMary"});
     }
     if(dedicate){
       let reqText=currentLang==="es"?"Dale, Señor, el descanso eterno, y brille para "+obj+" la luz perpetua. Que descanse en paz. Amén.":"Eternal rest grant unto "+name+", O Lord, and let perpetual light shine upon "+obj+". May "+subj+" rest in peace. Amen.";
-      o.push({type:"text",eyebrow:currentLang==="en"?`Decade ${t+1} — Eternal Rest`:`Década ${t+1} — Descanso Eterno`,title:currentLang==="en"?"Eternal Rest (Requiem Aeternam)":"Descanso Eterno (Requiem Aeternam)",body:reqText,bead:"big",decade:t+1,mysteryIndex:t});
+      o.push({type:"text",eyebrow:currentLang==="en"?`Decade ${t+1} — Eternal Rest`:`Década ${t+1} — Descanso Eterno`,title:currentLang==="en"?"Eternal Rest (Requiem Aeternam)":"Descanso Eterno (Requiem Aeternam)",body:reqText,bead:"big",decade:t+1,mysteryIndex:t,part:"dGlory"});
     }else{
-      o.push({type:"text",eyebrow:currentLang==="en"?`Decade ${t+1} — Glory Be`:`Década ${t+1} — Gloria al Padre`,title:currentLang==="en"?"Glory Be":"Gloria al Padre",body:pSource.gloryBe,bead:"big",decade:t+1,mysteryIndex:t});
+      o.push({type:"text",eyebrow:currentLang==="en"?`Decade ${t+1} — Glory Be`:`Década ${t+1} — Gloria al Padre`,title:currentLang==="en"?"Glory Be":"Gloria al Padre",body:pSource.gloryBe,bead:"big",decade:t+1,mysteryIndex:t,part:"dGlory"});
     }
-    o.push({type:"text",eyebrow:currentLang==="en"?`Decade ${t+1} — Fatima Prayer`:`Década ${t+1} — Oración de Fátima`,title:currentLang==="en"?"O My Jesus":"Oh Jesús Mío",body:pSource.fatima,bead:"small",decade:t+1,mysteryIndex:t});
+    o.push({type:"text",eyebrow:currentLang==="en"?`Decade ${t+1} — Fatima Prayer`:`Década ${t+1} — Oración de Fátima`,title:currentLang==="en"?"O My Jesus":"Oh Jesús Mío",body:pSource.fatima,bead:"small",decade:t+1,mysteryIndex:t,part:"dFatima"});
   });
 
-  o.push({type:"text",eyebrow:currentLang==="en"?"Concluding Prayer":"Oración Conclusiva",title:currentLang==="en"?"Hail, Holy Queen (Salve Regina)":"La Salve (Salve Regina)",body:pSource.hailHolyQueen,bead:"big"});
-  o.push({type:"litany",eyebrow:currentLang==="en"?"In Honor of Our Lady":"En Honor de Nuestra Señora",title:currentLang==="en"?"Litany of Loreto":"Letanías Lauretanas",body:pSource.litany,bead:"big"});
-  o.push({type:"text",eyebrow:currentLang==="en"?"Let Us Pray":"Oremos",title:currentLang==="en"?"Closing Prayer":"Oración Final",body:pSource.closing,bead:"big"});
+  o.push({type:"text",eyebrow:currentLang==="en"?"Concluding Prayer":"Oración Conclusiva",title:currentLang==="en"?"Hail, Holy Queen (Salve Regina)":"La Salve (Salve Regina)",body:pSource.hailHolyQueen,bead:"big",part:"queen"});
+  o.push({type:"litany",eyebrow:currentLang==="en"?"In Honor of Our Lady":"En Honor de Nuestra Señora",title:currentLang==="en"?"Litany of Loreto":"Letanías Lauretanas",body:pSource.litany,bead:"big",part:"litany"});
+  o.push({type:"text",eyebrow:currentLang==="en"?"Let Us Pray":"Oremos",title:currentLang==="en"?"Closing Prayer":"Oración Final",body:pSource.closing,bead:"big",part:"closingPrayer"});
   if(isImmaculateConceptionDay()){
-    o.push({type:"text",eyebrow:currentLang==="en"?"Feast of the Immaculate Conception":"Fiesta de la Inmaculada Concepción",title:currentLang==="en"?"Collect for the Feast":"Colecta de la Fiesta",body:pSource.immaculateCollect,bead:"big"});
+    o.push({type:"text",eyebrow:currentLang==="en"?"Feast of the Immaculate Conception":"Fiesta de la Inmaculada Concepción",title:currentLang==="en"?"Collect for the Feast":"Colecta de la Fiesta",body:pSource.immaculateCollect,bead:"big",part:"closingPrayer"});
   }
-  o.push({type:"text",eyebrow:currentLang==="en"?"A Final Petition":"Súplica Final",title:currentLang==="en"?"Memorare":"Acordaos",body:pSource.memorare,bead:"big"});
-  o.push({type:"text",eyebrow:currentLang==="en"?"Defend Us in Battle":"Defiéndenos en la Batalla",title:currentLang==="en"?"Saint Michael's Prayer":"San Miguel Arcángel",body:pSource.stMichael,bead:"big"});
+  o.push({type:"text",eyebrow:currentLang==="en"?"A Final Petition":"Súplica Final",title:currentLang==="en"?"Memorare":"Acordaos",body:pSource.memorare,bead:"big",part:"memorare"});
+  o.push({type:"text",eyebrow:currentLang==="en"?"Defend Us in Battle":"Defiéndenos en la Batalla",title:currentLang==="en"?"Saint Michael's Prayer":"San Miguel Arcángel",body:pSource.stMichael,bead:"big",part:"michael"});
 
   if(dedicate){
     let finalRestText="";
@@ -1413,9 +1520,9 @@ function buildSequence(e,t){
     o.push({type:"text",eyebrow:currentLang==="en"?"Final Eternal Rest":"Descanso Eterno Final",title:currentLang==="en"?"Final Suffrage for the Dead":"Sufragio Final por los Difuntos",body:finalRestText,bead:"big"});
   }
 
-  o.push({type:"text",eyebrow:currentLang==="en"?"End":"Fin",title:currentLang==="en"?"Sign of the Cross":"Señal de la Cruz",body:pSource.signOfCross,bead:"big"});
+  o.push({type:"text",eyebrow:currentLang==="en"?"End":"Fin",title:currentLang==="en"?"Sign of the Cross":"Señal de la Cruz",body:pSource.signOfCross,bead:"big",part:"endCross"});
 
-  sequence=o;
+  sequence=applyRosaryVersion(o);
   persistSequenceOnce();
 }
 
@@ -1472,15 +1579,15 @@ function renderStep(){
   }else{
     t.innerHTML=`
       <div class="step-inner">
-        ${e.decade?`<div class="decade-flag">${labelDecade} ${e.decade} ${currentLang==="en"?"of 5":"de 5"}</div>`:""}
+        ${e.decade?`<div class="decade-flag">${labelDecade} ${e.decade} ${currentLang==="en"?"of":"de"} ${decadeTotal()}</div>`:""}
         <div class="step-eyebrow">${e.eyebrow}</div>
         <div class="step-title">${e.title}</div>
-        <div class="step-body${e.type==="intention"?" meditation":""}">${e.body.replace(/\n/g,"<br><br>")}</div>
+        <div class="step-body${e.type==="intention"?" meditation":""}${(e.body.length>70&&!/^(V\.|<strong>V)/.test(e.body))?" dropcap":""}">${e.body.replace(/\n/g,"<br><br>")}</div>
       </div>
     `;
   }
 
-  document.getElementById("progressText").textContent=(currentLang==="en"?"Step ":"Paso ")+(stepIndex+1)+(currentLang==="en"?" of ":" de ")+sequence.length;
+  updateProgress();
 
   /* Perf: update existing bead nodes instead of rebuilding the whole track */
   updateBeadTrackState();
@@ -1493,40 +1600,23 @@ function renderStep(){
 }
 
 /* ============ BEAD TRACK: build once, mutate on step (perf fix) ============ */
-function buildBeadTrackDOM(){
-  const e=document.getElementById("beadTrack");
-  e.innerHTML="";
-  beadNodes=[];
-  sequence.forEach((t,r)=>{
-    const o=document.createElement("div");
-    o.className="bead "+("big"===t.bead?"big":"small");
-    o.setAttribute("role","button");
-    o.setAttribute("aria-label",`${t.title} — step ${r+1}`);
-    o.addEventListener("click",()=>{
-      stepIndex=r;
-      renderStep();
-    });
-    e.appendChild(o);
-    beadNodes.push(o);
-  });
+function buildBeadTrackDOM(){ /* retired: the bead row was replaced by a slim progress bar */ }
+function updateBeadTrackState(){ updateProgress(); }
+function progressLabel(){
+  const T=TRANSLATIONS[currentLang],e=sequence[stepIndex];
+  let first=-1,last=-1;
+  sequence.forEach((x,i)=>{if(x.decade){if(first<0)first=i;last=i;}});
+  if(e&&e.decade) return T.decadeWord+" "+e.decade+(currentLang==="en"?" of ":" de ")+decadeTotal();
+  if(first>=0&&stepIndex<first) return T.openingPrayers;
+  if(last>=0&&stepIndex>last) return T.closingPrayers;
+  return (currentLang==="en"?"Step ":"Paso ")+(stepIndex+1)+(currentLang==="en"?" of ":" de ")+sequence.length;
 }
-
-function updateBeadTrackState(){
-  const e=document.getElementById("beadTrack");
-  if(beadNodes.length!==sequence.length){
-    buildBeadTrackDOM();
-  }
-  beadNodes.forEach((node,r)=>{
-    node.classList.toggle("done", r<stepIndex);
-    node.classList.toggle("current", r===stepIndex);
-  });
-  requestAnimationFrame(()=>{
-    const t=beadNodes[stepIndex];
-    if(t){
-      const r=t.offsetLeft-e.clientWidth/2+t.clientWidth/2;
-      e.scrollTo({left:Math.max(0,r),behavior:"smooth"});
-    }
-  });
+function updateProgress(){
+  const pct=sequence.length?Math.round((stepIndex+1)/sequence.length*100):0;
+  const f=document.getElementById("progFill"),b=document.getElementById("progBar"),t=document.getElementById("progressText");
+  if(f) f.style.width=pct+"%";
+  if(b) b.setAttribute("aria-valuenow",String(pct));
+  if(t) t.textContent=progressLabel();
 }
 
 /* ============ CIRCULAR ROSARY LOOP: build once, mutate on step (perf fix) ============ */
@@ -1679,10 +1769,15 @@ let touchStartX=0, touchEndX=0;
 const HAS_TTS=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
 let audioOn=false,autoAdv=false,speakToken=0,lastSpokenKey="",advTimer=null;
 try{audioOn=localStorage.getItem("rosary_audio")==="1";autoAdv=localStorage.getItem("rosary_autoadv")==="1";}catch(e){}
-function pickVoice(){
+function voicesForLang(){
   const lang=currentLang==="es"?"es":"en";
-  const vs=(speechSynthesis.getVoices()||[]).filter(v=>(v.lang||"").toLowerCase().replace("_","-").startsWith(lang));
+  return (speechSynthesis.getVoices()||[]).filter(v=>(v.lang||"").toLowerCase().replace("_","-").startsWith(lang));
+}
+function speechRate(){let r=0.92;try{const v=parseFloat(localStorage.getItem("rosary_rate"));if(v>=0.6&&v<=1.2)r=v;}catch(e){}return r;}
+function pickVoice(){
+  const vs=voicesForLang();
   if(!vs.length) return null;
+  try{const saved=localStorage.getItem("rosary_voice_"+currentLang);if(saved){const m=vs.find(v=>v.voiceURI===saved);if(m)return m;}}catch(e){}
   const pref=lang==="es"?["es-us","es-mx","es-es"]:["en-us","en-gb"];
   const score=v=>{
     let n=0;const nm=(v.name||"").toLowerCase(),l=(v.lang||"").toLowerCase().replace("_","-");
@@ -1728,7 +1823,7 @@ function speakStep(){
   const u=new SpeechSynthesisUtterance(stepSpeechText());
   u.lang=currentLang==="es"?"es-US":"en-US";
   const v=pickVoice();if(v){u.voice=v;u.lang=v.lang;}
-  u.rate=.92;
+  u.rate=speechRate();
   const done=()=>{
     if(my!==speakToken||!audioOn||!autoAdv) return;
     if(e.type==="intention") return;               /* wait for the person to finish typing */
@@ -1752,7 +1847,35 @@ function refreshAudioButtons(){
 function saveAudioPrefs(){try{localStorage.setItem("rosary_audio",audioOn?"1":"0");localStorage.setItem("rosary_autoadv",autoAdv?"1":"0");}catch(e){}}
 const _renderStepBase=renderStep;
 renderStep=function(){_renderStepBase.apply(this,arguments);if(audioOn) speakStep();};
-if(HAS_TTS){try{speechSynthesis.onvoiceschanged=()=>{};speechSynthesis.getVoices();}catch(e){}}
+function populateVoices(){
+  const sel=document.getElementById("voiceSelect");if(!sel||!HAS_TTS) return;
+  let saved="";try{saved=localStorage.getItem("rosary_voice_"+currentLang)||"";}catch(e){}
+  sel.innerHTML="";
+  const auto=document.createElement("option");auto.value="";auto.textContent=TRANSLATIONS[currentLang].voiceAuto;sel.appendChild(auto);
+  voicesForLang().forEach(v=>{const o=document.createElement("option");o.value=v.voiceURI;o.textContent=v.name+" ("+v.lang+")";sel.appendChild(o);});
+  sel.value=[...sel.options].some(o=>o.value===saved)?saved:"";
+  const r=speechRate(),rg=document.getElementById("rateRange");
+  if(rg){rg.value=r;document.getElementById("rateVal").textContent="· "+r.toFixed(2)+"×";}
+}
+function openVoiceSheet(){
+  populateVoices();
+  const sh=document.getElementById("voiceSheet");sheetReturnFocus=document.activeElement;
+  sh.classList.remove("hidden");document.body.style.overflow="hidden";
+}
+function closeVoiceSheet(){
+  const sh=document.getElementById("voiceSheet");if(sh.classList.contains("hidden")) return;
+  sh.classList.add("hidden");document.body.style.overflow="";
+  if(HAS_TTS){try{speechSynthesis.cancel();}catch(e){}}
+}
+function testVoice(){
+  if(!HAS_TTS) return;
+  stopSpeech();
+  const u=new SpeechSynthesisUtterance(TRANSLATIONS[currentLang].sampleText);
+  const v=pickVoice();u.lang=currentLang==="es"?"es-US":"en-US";if(v){u.voice=v;u.lang=v.lang;}
+  u.rate=speechRate();
+  setTimeout(()=>speechSynthesis.speak(u),60);
+}
+if(HAS_TTS){try{speechSynthesis.onvoiceschanged=populateVoices;speechSynthesis.getVoices();}catch(e){}}
 
 function animatedStepChange(direction){
   /* Perf/bug fix: guard against overlapping animations from rapid taps, which
@@ -1777,8 +1900,8 @@ function animatedStepChange(direction){
       isTransitioning=false;
       document.getElementById("nextBtn").disabled=false;
       /* prevBtn disabled state is re-evaluated inside renderStep() */
-    }, 180);
-  }, 160);
+    }, 300);
+  }, 200);
 }
 
 const prayMainEl = document.getElementById("prayMain");
@@ -1897,7 +2020,7 @@ document.getElementById("sheetSelect").addEventListener("change",e=>{
   renderPrayerInto(document.getElementById("sheetDisplay"),e.target.value);
   document.getElementById("sheetBody").scrollTop=0;
 });
-window.addEventListener("keydown",e=>{ if(e.key==="Escape") closePrayerSheet(); });
+window.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closePrayerSheet(); closeVoiceSheet(); closeHistory(); closeSettings(); } });
 document.getElementById("backFromOverview").addEventListener("click",()=>showScreen("home"));
 
 document.getElementById("beginBtn").addEventListener("click",()=>{
@@ -1910,6 +2033,91 @@ document.getElementById("beginBtn").addEventListener("click",()=>{
 });
 
 document.getElementById("holyReminderBtn").addEventListener("click",downloadHolyDayReminders);
+["voiceBtn","voiceHomeBtn"].forEach(id=>document.getElementById(id).addEventListener("click",openVoiceSheet));
+document.getElementById("voiceCloseBtn").addEventListener("click",closeVoiceSheet);
+document.getElementById("voiceBackdrop").addEventListener("click",closeVoiceSheet);
+document.getElementById("voiceSelect").addEventListener("change",e=>{try{localStorage.setItem("rosary_voice_"+currentLang,e.target.value);}catch(err){}testVoice();});
+document.getElementById("rateRange").addEventListener("input",e=>{
+  const r=parseFloat(e.target.value);document.getElementById("rateVal").textContent="· "+r.toFixed(2)+"×";
+  try{localStorage.setItem("rosary_rate",String(r));}catch(err){}
+});
+document.getElementById("rateRange").addEventListener("change",testVoice);
+document.getElementById("voiceTestBtn").addEventListener("click",testVoice);
+if(!HAS_TTS){document.getElementById("voiceHomeBtn").classList.add("hidden");document.getElementById("voiceBtn").classList.add("hidden");}
+
+/* ---- prayer history (calendar) ---- */
+let histMonth=new Date();histMonth.setDate(1);
+function renderHistory(){
+  const map=getCompletionMap(),T=TRANSLATIONS[currentLang];
+  const y=histMonth.getFullYear(),m=histMonth.getMonth();
+  document.getElementById("histMonth").textContent=histMonth.toLocaleDateString(currentLang==="es"?"es-US":"en-US",{month:"long",year:"numeric"});
+  const g=document.getElementById("histGrid");g.innerHTML="";
+  for(let i=0;i<7;i++){const d=document.createElement("div");d.className="hist-dow";d.textContent=T.daysNames[i].slice(0,1);g.appendChild(d);}
+  const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),todayKey=dateKeyFor(new Date());
+  for(let i=0;i<first;i++) g.appendChild(document.createElement("div"));
+  let inMonth=0;
+  for(let d=1;d<=days;d++){
+    const k=dateKeyFor(new Date(y,m,d)),c=document.createElement("div");
+    c.className="hist-day"+(map[k]?" done":"")+(k===todayKey?" today":"");
+    c.textContent=d;if(map[k]) inMonth++;g.appendChild(c);
+  }
+  const total=Object.keys(map).length;
+  document.getElementById("histStats").textContent=T.histStatsText.replace("{m}",inMonth).replace("{t}",total);
+}
+function openHistory(){histMonth=new Date();histMonth.setDate(1);renderHistory();document.getElementById("historySheet").classList.remove("hidden");document.body.style.overflow="hidden";}
+function closeHistory(){const sh=document.getElementById("historySheet");if(sh.classList.contains("hidden"))return;sh.classList.add("hidden");document.body.style.overflow="";}
+document.getElementById("streakContainer").addEventListener("click",openHistory);
+document.getElementById("historyCloseBtn").addEventListener("click",closeHistory);
+document.getElementById("historyBackdrop").addEventListener("click",closeHistory);
+document.getElementById("histPrev").addEventListener("click",()=>{histMonth.setMonth(histMonth.getMonth()-1);renderHistory();});
+document.getElementById("histNext").addEventListener("click",()=>{histMonth.setMonth(histMonth.getMonth()+1);renderHistory();});
+
+
+/* ---- Rosary settings sheet ---- */
+const SET_T={
+  en:{title:"Rosary Settings",ver:"Version",full:"Full version",fullD:"The complete rosary, with every opening and closing prayer.",short:"Traditional short version",shortD:"Sign of the Cross, Apostles' Creed, Our Father, three Hail Marys, Glory Be, the five decades, Hail, Holy Queen, the Closing Prayer and the Sign of the Cross.",custom:"Custom version",customD:"Choose exactly which prayers to pray.",open:"Opening prayers",decades:"Decades",close:"Closing prayers",nDec:"Number of decades",note:"Changes apply the next time you begin a rosary. Prayers for a deceased loved one are always included when selected.",
+    parts:{cross:"Sign of the Cross (opening)",prep:"Preparatory Prayer",intention:"Your Intention",contrition:"Act of Contrition",ejac:"Ejaculatory Prayer",creed:"Apostles' Creed",intro:"Opening beads: Our Father, 3 Hail Marys, Glory Be",mystery:"Mystery announcement & meditation",dOurFather:"Our Father",dHailMary:"Hail Marys",dGlory:"Glory Be",dFatima:"Fatima Prayer",queen:"Hail, Holy Queen",litany:"Litany of Loreto",closingPrayer:"Closing Prayer",memorare:"Memorare",michael:"Saint Michael's Prayer",endCross:"Sign of the Cross (closing)"}},
+  es:{title:"Ajustes del Rosario",ver:"Versión",full:"Versión completa",fullD:"El rosario completo, con todas las oraciones iniciales y finales.",short:"Versión corta tradicional",shortD:"Señal de la Cruz, Credo, Padrenuestro, tres Avemarías, Gloria, las cinco décadas, la Salve, la Oración Final y la Señal de la Cruz.",custom:"Versión personalizada",customD:"Elige exactamente qué oraciones rezar.",open:"Oraciones iniciales",decades:"Décadas",close:"Oraciones finales",nDec:"Número de décadas",note:"Los cambios se aplican la próxima vez que comiences un rosario. Las oraciones por un difunto siempre se incluyen cuando las seleccionas.",
+    parts:{cross:"Señal de la Cruz (inicial)",prep:"Oración Preparatoria",intention:"Tu Intención",contrition:"Acto de Contrición",ejac:"Jaculatoria",creed:"Credo de los Apóstoles",intro:"Cuentas iniciales: Padrenuestro, 3 Avemarías, Gloria",mystery:"Anuncio y meditación del misterio",dOurFather:"Padrenuestro",dHailMary:"Avemarías",dGlory:"Gloria",dFatima:"Oración de Fátima",queen:"La Salve",litany:"Letanías Lauretanas",closingPrayer:"Oración Final",memorare:"Acordaos",michael:"San Miguel Arcángel",endCross:"Señal de la Cruz (final)"}}
+};
+const SET_GROUPS=[["open",["cross","prep","intention","contrition","ejac","creed","intro"]],["decades",["mystery","dOurFather","dHailMary","dGlory","dFatima"]],["close",["queen","litany","closingPrayer","memorare","michael","endCross"]]];
+function renderSettings(){
+  const T=SET_T[currentLang],body=document.getElementById("settingsBody");
+  document.getElementById("settingsTitle").textContent=T.title;
+  const opt=(m,l,d)=>`<label class="set-opt${rosarySettings.mode===m?" on":""}"><input type="radio" name="rosMode" value="${m}"${rosarySettings.mode===m?" checked":""}><div><b>${l}</b><span>${d}</span></div></label>`;
+  let h=`<div class="set-group-title">${T.ver}</div>`+opt("full",T.full,T.fullD)+opt("short",T.short,T.shortD)+opt("custom",T.custom,T.customD);
+  if(rosarySettings.mode==="custom"){
+    SET_GROUPS.forEach(([g,keys])=>{
+      h+=`<div class="set-group-title">${T[g]}</div>`;
+      if(g==="decades") h+=`<label class="set-check">${T.nDec}<select id="setDecades">${[1,2,3,4,5].map(n=>`<option value="${n}"${rosarySettings.decades===n?" selected":""}>${n}</option>`).join("")}</select></label>`;
+      keys.forEach(k=>{h+=`<label class="set-check"><input type="checkbox" data-part="${k}"${rosarySettings.custom[k]!==false?" checked":""}>${T.parts[k]}</label>`;});
+    });
+  }
+  h+=`<div class="set-note">${T.note}</div>`;
+  body.innerHTML=h;
+}
+function openSettings(){renderSettings();document.getElementById("settingsSheet").classList.remove("hidden");document.body.style.overflow="hidden";}
+function closeSettings(){const sh=document.getElementById("settingsSheet");if(sh.classList.contains("hidden"))return;sh.classList.add("hidden");document.body.style.overflow="";}
+document.getElementById("settingsBtn").addEventListener("click",openSettings);
+document.getElementById("settingsBtn").setAttribute("aria-label",SET_T[currentLang].title);
+document.getElementById("settingsCloseBtn").addEventListener("click",closeSettings);
+document.getElementById("settingsBackdrop").addEventListener("click",closeSettings);
+document.getElementById("settingsBody").addEventListener("change",e=>{
+  const t=e.target;
+  if(t.name==="rosMode"){rosarySettings.mode=t.value;saveRosarySettings();renderSettings();}
+  else if(t.dataset&&t.dataset.part){rosarySettings.custom[t.dataset.part]=t.checked;saveRosarySettings();}
+  else if(t.id==="setDecades"){rosarySettings.decades=parseInt(t.value,10);saveRosarySettings();}
+});
+
+/* ---- share the app ---- */
+const APP_URL="https://ricoprusa.github.io/Holy-Rosary/";
+document.getElementById("shareBtn").addEventListener("click",()=>{
+  const T=TRANSLATIONS[currentLang],btn=document.getElementById("ui-shareBtn");
+  const data={title:"Holy Rosary",text:T.shareText,url:APP_URL};
+  if(navigator.share){navigator.share(data).catch(()=>{});return;}
+  const done=()=>{btn.textContent=T.linkCopied;setTimeout(()=>{btn.textContent=T.shareBtn;},2200);};
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(APP_URL).then(done).catch(()=>{});
+});
 document.getElementById("speakBtn").addEventListener("click",()=>{
   audioOn=!audioOn;saveAudioPrefs();refreshAudioButtons();
   if(audioOn) speakStep(); else stopSpeech();
