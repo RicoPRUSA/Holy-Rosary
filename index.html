@@ -880,7 +880,7 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
    of being stuck on whatever was cached the very first time. */
 /* APP VERSION — bump this one number on every release. It feeds the version
    label on the home screen and the service-worker cache name. */
-const APP_VERSION = 46;
+const APP_VERSION = 47;
 document.addEventListener('DOMContentLoaded',()=>{const v=document.getElementById('appVersion');if(v)v.textContent='v'+APP_VERSION;});
 /* Offline support: sw.js must sit next to this page (see README). The version in the
    query string makes the browser fetch a fresh service worker on every release. */
@@ -2166,7 +2166,34 @@ function renderShareGrid(){
     const m=document.createElement("div");m.className="set-note";m.textContent="Share menu error: "+(err&&err.message?err.message:err);grid.appendChild(m);
   }
 }
-function openShare(){renderShareGrid();document.getElementById("shareSheet").classList.remove("hidden");document.body.style.overflow="hidden";}
+/* Use the native share sheet on phones and tablets. The custom share panel
+   remains the desktop interface and is also the fallback when native sharing
+   is unavailable or fails. Keep navigator.share() directly inside this click
+   path so iOS Safari receives the required user activation. */
+function isMobileShareDevice(){
+  const ua=navigator.userAgent||"";
+  const isIOS=/iPhone|iPad|iPod/i.test(ua) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+  return isIOS || /Android/i.test(ua);
+}
+async function openShare(){
+  if(isMobileShareDevice() && window.isSecureContext && typeof navigator.share==="function"){
+    try{
+      await navigator.share({
+        title:"Holy Rosary",
+        text:TRANSLATIONS[currentLang].shareText,
+        url:APP_URL
+      });
+      return;
+    }catch(err){
+      /* Closing Apple's share sheet is intentional; don't open a second panel. */
+      if(err && err.name==="AbortError") return;
+      console.warn("Native sharing failed; showing the custom share panel instead.",err);
+    }
+  }
+  renderShareGrid();
+  document.getElementById("shareSheet").classList.remove("hidden");
+  document.body.style.overflow="hidden";
+}
 function closeShare(){const sh=document.getElementById("shareSheet");if(sh.classList.contains("hidden"))return;sh.classList.add("hidden");document.body.style.overflow="";}
 document.getElementById("shareBtn").addEventListener("click",openShare);
 document.getElementById("shareTopBtn").addEventListener("click",openShare);
