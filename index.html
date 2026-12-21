@@ -353,8 +353,8 @@ h1.title{font-family:'Fraunces',serif;font-weight:500;font-size:27px;letter-spac
 .set-check input{width:18px;height:18px;accent-color:var(--gold);flex:none}
 .set-check select{margin-left:auto;font-family:'Inter',sans-serif;font-size:14px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink-deep)}
 .set-note{font-family:'Inter',sans-serif;font-size:12px;color:var(--ink);opacity:.6;margin:16px 0 4px;text-align:center}
-.share-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 8px;padding:6px 0 4px}
-.share-item{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:0;text-decoration:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:11.5px;color:var(--ink-deep);text-align:center}
+.share-grid{display:flex;flex-wrap:wrap;gap:18px 0;padding:6px 0 4px;min-height:110px}
+.share-item{display:flex;flex-direction:column;align-items:center;gap:7px;width:25%;box-sizing:border-box;padding:0 2px;margin:0;-webkit-appearance:none;appearance:none;background:none;border:0;text-decoration:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:11.5px;color:var(--ink-deep);text-align:center}
 .share-item .ic{width:56px;height:56px;border-radius:50%;background:var(--gold);color:var(--white);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:22px;transition:transform .12s}
 .share-item:active .ic{transform:scale(.92)}
 .share-item svg{width:26px;height:26px}
@@ -880,7 +880,7 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
    of being stuck on whatever was cached the very first time. */
 /* APP VERSION — bump this one number on every release. It feeds the version
    label on the home screen and the service-worker cache name. */
-const APP_VERSION = 44;
+const APP_VERSION = 45;
 document.addEventListener('DOMContentLoaded',()=>{const v=document.getElementById('appVersion');if(v)v.textContent='v'+APP_VERSION;});
 /* Offline support: sw.js must sit next to this page (see README). The version in the
    query string makes the browser fetch a fresh service worker on every release. */
@@ -2138,20 +2138,33 @@ const SHARE_ICONS={
   link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>',
   more:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>'};
 function renderShareGrid(){
-  const T=SHARE_T[currentLang],txt=TRANSLATIONS[currentLang].shareText,full=encodeURIComponent(txt+" "+APP_URL);
-  const items=[
-    {k:"msg",label:T.msg,href:"sms:&body="+full,ic:SHARE_ICONS.msg},
-    {k:"mail",label:T.mail,href:"mailto:?subject="+encodeURIComponent(T.subject)+"&body="+full,ic:SHARE_ICONS.mail},
-    {k:"wa",label:"WhatsApp",href:"https://wa.me/?text="+full,ic:SHARE_ICONS.wa,ext:true},
-    {k:"fb",label:"Facebook",href:"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(APP_URL),ic:"f",ext:true},
-    {k:"x",label:"X",href:"https://twitter.com/intent/tweet?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent(APP_URL),ic:"X",ext:true},
-    {k:"copy",label:T.copy,btn:true,ic:SHARE_ICONS.link}
-  ];
-  if(navigator.share) items.push({k:"more",label:T.more,btn:true,ic:SHARE_ICONS.more});
-  document.getElementById("shareGrid").innerHTML=items.map(it=>it.btn
-    ?`<button class="share-item" data-k="${it.k}" type="button"><span class="ic">${it.ic}</span><span class="lb">${it.label}</span></button>`
-    :`<a class="share-item" href="${it.href}"${it.ext?' target="_blank" rel="noopener"':''}><span class="ic">${it.ic}</span><span class="lb">${it.label}</span></a>`).join("");
-  document.getElementById("shareTitle").textContent=T.title;
+  const grid=document.getElementById("shareGrid");
+  grid.textContent="";
+  try{
+    const T=SHARE_T[currentLang],txt=TRANSLATIONS[currentLang].shareText,full=encodeURIComponent(txt+" "+APP_URL);
+    const items=[
+      {k:"msg",label:T.msg,href:"sms:&body="+full,ic:SHARE_ICONS.msg},
+      {k:"mail",label:T.mail,href:"mailto:?subject="+encodeURIComponent(T.subject)+"&body="+full,ic:SHARE_ICONS.mail},
+      {k:"wa",label:"WhatsApp",href:"https://wa.me/?text="+full,ic:SHARE_ICONS.wa,ext:true},
+      {k:"fb",label:"Facebook",href:"https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(APP_URL),ic:"f",ext:true},
+      {k:"x",label:"X",href:"https://twitter.com/intent/tweet?text="+encodeURIComponent(txt)+"&url="+encodeURIComponent(APP_URL),ic:"X",ext:true},
+      {k:"copy",label:T.copy,ic:SHARE_ICONS.link}
+    ];
+    if(navigator.share) items.push({k:"more",label:T.more,ic:SHARE_ICONS.more});
+    items.forEach(it=>{
+      const b=document.createElement("button");
+      b.type="button";b.className="share-item";b.dataset.k=it.k;
+      if(it.href){b.dataset.href=it.href;if(it.ext) b.dataset.ext="1";}
+      const ic=document.createElement("span");ic.className="ic";
+      if(it.ic.charAt(0)==="<") ic.innerHTML=it.ic; else ic.textContent=it.ic;
+      const lb=document.createElement("span");lb.className="lb";lb.textContent=it.label;
+      b.appendChild(ic);b.appendChild(lb);grid.appendChild(b);
+    });
+    document.getElementById("shareTitle").textContent=T.title;
+  }catch(err){
+    /* if anything goes wrong, show the reason and offer the plain copy button */
+    const m=document.createElement("div");m.className="set-note";m.textContent="Share menu error: "+(err&&err.message?err.message:err);grid.appendChild(m);
+  }
 }
 function openShare(){renderShareGrid();document.getElementById("shareSheet").classList.remove("hidden");document.body.style.overflow="hidden";}
 function closeShare(){const sh=document.getElementById("shareSheet");if(sh.classList.contains("hidden"))return;sh.classList.add("hidden");document.body.style.overflow="";}
@@ -2161,6 +2174,10 @@ document.getElementById("shareCloseBtn").addEventListener("click",closeShare);
 document.getElementById("shareBackdrop").addEventListener("click",closeShare);
 document.getElementById("shareGrid").addEventListener("click",e=>{
   const b=e.target.closest("button.share-item");if(!b) return;
+  if(b.dataset.href){
+    if(b.dataset.ext) window.open(b.dataset.href,"_blank","noopener"); else window.location.href=b.dataset.href;
+    return;
+  }
   if(b.dataset.k==="more"){navigator.share({title:"Holy Rosary",text:TRANSLATIONS[currentLang].shareText,url:APP_URL}).catch(()=>{});return;}
   if(b.dataset.k==="copy"){
     const lb=b.querySelector(".lb"),T=SHARE_T[currentLang];
