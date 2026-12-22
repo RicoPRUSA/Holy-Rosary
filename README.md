@@ -24,8 +24,7 @@ Open that link in a browser, or add it to your phone's home screen, and it behav
 - Leader/response text distinguished with bold — the group's response in prayers like the Hail Mary, Our Father, Glory Be, and the Litany is bolded to support group recitation
 - Personal intention — add it up front, or at the dedicated "Your Intention" step that always appears at the start of the rosary
 - Double-tap the prayer text to advance to the next step (swipe and the arrow buttons still work)
-- Read aloud and auto-advance — speaker button reads each step with the device's voice; the double-arrow button moves on when reading finishes
-- Slim progress bar with decade labels, smoother page transitions, prayer history calendar, voice and speed picker for read-aloud, and a Share button on the completion screen
+- Slim progress bar with decade labels, smoother page transitions, prayer history calendar, and a Share button on the completion screen
 - Settings (gear icon) — choose the Full rosary, the Traditional short version, or a Custom version where you pick exactly which prayers (and how many decades) to pray
 - Prayer lookup — pick any prayer from a dropdown (home screen or the "i" button) instead of scrolling
 - Optional dedication for a deceased loved one, which adds the De Profundis and Eternal Rest prayers throughout
