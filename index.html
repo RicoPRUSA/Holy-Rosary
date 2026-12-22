@@ -303,7 +303,7 @@ h1.title{font-family:'Fraunces',serif;font-weight:500;font-size:27px;letter-spac
 .reminder-link{display:block;margin:22px auto 0;background:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:500;color:var(--gold-text);cursor:pointer}
 .reminder-link:active{transform:scale(.97)}
 
-/* ---- v41: progress bar, smoother motion, compact home, history, voice, share ---- */
+/* ---- v41: progress bar, smoother motion, compact home, history, share ---- */
 .prog-bar{height:4px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 2px 6px}
 .prog-fill{height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .45s cubic-bezier(.22,.8,.25,1)}
 .slide-out-left{animation:slideOutLeft .2s forwards cubic-bezier(.4,0,1,1)}
@@ -336,12 +336,9 @@ h1.title{font-family:'Fraunces',serif;font-weight:500;font-size:27px;letter-spac
 .hist-day.done{background:var(--gold);color:var(--white);font-weight:600}
 .hist-day.today{box-shadow:0 0 0 2px var(--gold)}
 .hist-stats{font-family:'Inter',sans-serif;font-size:13px;color:var(--ink);text-align:center;margin-top:14px;opacity:.8}
-#rateRange{width:100%;accent-color:var(--gold)}
-.voice-note{font-family:'Inter',sans-serif;font-size:12px;line-height:1.5;color:var(--ink);opacity:.6;margin:14px 0 0}
 .begin-btn.secondary{background:transparent;color:var(--gold-text);border:1.5px solid var(--gold);margin-top:14px}
 .home-links{display:flex;flex-direction:column;align-items:center;gap:0}
 .home-links .reminder-link{margin-top:12px}
-.font-btn.voice-btn{font-size:12px;font-weight:600;letter-spacing:.02em;border-left:1px solid var(--line);margin-left:2px;padding-left:9px}
 .set-group-title{font-family:'Inter',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);opacity:.55;margin:18px 0 8px}
 .set-group-title:first-child{margin-top:4px}
 .set-opt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;cursor:pointer;background:var(--surface)}
@@ -496,7 +493,7 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
   box-shadow:var(--shadow-pill);
 }
 
-.pray-controls{display:flex;gap:18px;padding:2px 0;align-items:center;justify-content:center}
+.pray-controls{display:flex;gap:30px;padding:2px 0;align-items:center;justify-content:center}
 .ctrl-btn{
   width:40px;
   height:40px;
@@ -723,7 +720,6 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
       </div>
 
       <div class="home-links">
-        <button class="reminder-link" id="voiceHomeBtn" type="button">🔊 <span id="ui-voiceHome">Voice &amp; speed</span></button>
         <button class="reminder-link" id="holyReminderBtn" type="button">🔔 <span id="ui-holyReminder">Add holy day reminders to my calendar</span></button>
       </div>
       <footer class="home-foot" id="ui-footer">Hail Mary, full of grace, the Lord is with thee.</footer>
@@ -752,7 +748,6 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
           <span class="font-scaler-label" id="ui-textSizeLabel">Text</span>
           <button class="font-btn" id="fontDownBtn" aria-label="Decrease font size">A-</button>
           <button class="font-btn" id="fontUpBtn" aria-label="Increase font size">A+</button>
-          <button class="font-btn voice-btn" id="voiceBtn" aria-label="Voice settings"><span id="ui-voicePill">Voice</span></button>
         </div>
       </div>
 
@@ -776,12 +771,6 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
           </button>
           <button class="ctrl-btn" id="exitHomeBtn" aria-label="Return home">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V10"/></svg>
-          </button>
-          <button class="ctrl-btn" id="speakBtn" aria-label="Read aloud" aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5.5a9.5 9.5 0 010 13"/></svg>
-          </button>
-          <button class="ctrl-btn" id="autoAdvBtn" aria-label="Auto-advance after reading" aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17l5-5-5-5M13 17l5-5-5-5"/></svg>
           </button>
           <button class="ctrl-btn primary" id="nextBtn" aria-label="Next step">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
@@ -828,23 +817,6 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
     <div class="sheet-body" id="settingsBody"></div>
   </div>
 </div>
-<div class="prayer-sheet hidden" id="voiceSheet" role="dialog" aria-modal="true" aria-labelledby="voiceTitle">
-  <div class="prayer-sheet-backdrop" id="voiceBackdrop"></div>
-  <div class="prayer-sheet-panel">
-    <div class="sheet-head">
-      <span class="sheet-title" id="voiceTitle">Voice &amp; Speed</span>
-      <button class="sheet-close" id="voiceCloseBtn" aria-label="Close">✕</button>
-    </div>
-    <div class="sheet-body">
-      <label class="prayers-card-label" id="ui-voiceLabel" for="voiceSelect">Voice</label>
-      <select class="day-dropdown" id="voiceSelect"></select>
-      <label class="prayers-card-label" style="margin-top:18px" for="rateRange"><span id="ui-rateLabel">Speed</span> <span id="rateVal"></span></label>
-      <input type="range" id="rateRange" min="0.6" max="1.2" step="0.05">
-      <button class="begin-btn" id="voiceTestBtn" type="button"><span id="ui-voiceTest">Test voice</span></button>
-      <p class="voice-note" id="ui-voiceNote"></p>
-    </div>
-  </div>
-</div>
 <div class="prayer-sheet hidden" id="historySheet" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
   <div class="prayer-sheet-backdrop" id="historyBackdrop"></div>
   <div class="prayer-sheet-panel">
@@ -880,7 +852,7 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
    of being stuck on whatever was cached the very first time. */
 /* APP VERSION — bump this one number on every release. It feeds the version
    label on the home screen and the service-worker cache name. */
-const APP_VERSION = 48;
+const APP_VERSION = 49;
 document.addEventListener('DOMContentLoaded',()=>{const v=document.getElementById('appVersion');if(v)v.textContent='v'+APP_VERSION;});
 /* Offline support: sw.js must sit next to this page (see README). The version in the
    query string makes the browser fetch a fresh service worker on every release. */
@@ -1086,8 +1058,7 @@ function translateUI(){
   document.getElementById("ui-summaryPrayers").textContent=trans.summaryPrayers;
   document.getElementById("ui-footer").textContent=trans.footer;
   document.getElementById("ui-holyReminder").textContent=trans.holyReminder;
-  [["ui-voiceHome","voiceHome"],["ui-voicePill","voicePill"],["voiceTitle","voiceTitle"],["ui-voiceLabel","voiceLabel"],["ui-rateLabel","rateLabel"],["ui-voiceTest","voiceTest"],["ui-voiceNote","voiceNote"],["historyTitle","historyTitle"],["ui-shareBtn","shareBtn"]].forEach(([id,k])=>{const el=document.getElementById(id);if(el)el.textContent=trans[k];});
-  if(typeof populateVoices==="function") populateVoices();
+  [["historyTitle","historyTitle"],["ui-shareBtn","shareBtn"]].forEach(([id,k])=>{const el=document.getElementById(id);if(el)el.textContent=trans[k];});
   try{ document.getElementById("settingsBtn").setAttribute("aria-label",SET_T[currentLang].title); document.getElementById("shareTopBtn").setAttribute("aria-label",SHARE_T[currentLang].title); }catch(e){}
   document.getElementById("ui-backBtn").textContent=trans.backBtn;
   document.getElementById("beginBtn").textContent=trans.beginBtn;
@@ -1100,7 +1071,6 @@ function translateUI(){
   document.getElementById("ui-textSizeLabel").textContent=trans.textSizeLabel;
   document.getElementById("ui-swipeHint").textContent=trans.swipeHint;
   document.getElementById("infoBtn").setAttribute("aria-label",trans.summaryPrayers);
-  ["speakBtn","autoAdvBtn"].forEach((id,i)=>{const b=document.getElementById(id);if(b){const l=i?trans.autoLabel:trans.audioLabel;b.setAttribute("aria-label",l);b.title=l;}});
   document.getElementById("sheetCloseBtn").setAttribute("aria-label",trans.closeLabel);
   document.getElementById("sheetTitle").textContent=trans.summaryPrayers;
   const weekLabelEl=document.getElementById("weekLabel");
@@ -1781,119 +1751,6 @@ function updateBrowserChrome(t){
 /* ============ TOUCH SWIPE GESTURES & ANIMATION ============ */
 let touchStartX=0, touchEndX=0;
 
-/* ============ READ ALOUD + AUTO-ADVANCE ============
-   Uses the device's built-in speech (speechSynthesis). Speaker button = read each
-   step aloud; double-arrow button = move to the next step when reading finishes. */
-const HAS_TTS=("speechSynthesis" in window)&&("SpeechSynthesisUtterance" in window);
-let audioOn=false,autoAdv=false,speakToken=0,lastSpokenKey="",advTimer=null;
-try{audioOn=localStorage.getItem("rosary_audio")==="1";autoAdv=localStorage.getItem("rosary_autoadv")==="1";}catch(e){}
-function voicesForLang(){
-  const lang=currentLang==="es"?"es":"en";
-  return (speechSynthesis.getVoices()||[]).filter(v=>(v.lang||"").toLowerCase().replace("_","-").startsWith(lang));
-}
-function speechRate(){let r=0.92;try{const v=parseFloat(localStorage.getItem("rosary_rate"));if(v>=0.6&&v<=1.2)r=v;}catch(e){}return r;}
-function pickVoice(){
-  const vs=voicesForLang();
-  if(!vs.length) return null;
-  try{const saved=localStorage.getItem("rosary_voice_"+currentLang);if(saved){const m=vs.find(v=>v.voiceURI===saved);if(m)return m;}}catch(e){}
-  const pref=lang==="es"?["es-us","es-mx","es-es"]:["en-us","en-gb"];
-  const score=v=>{
-    let n=0;const nm=(v.name||"").toLowerCase(),l=(v.lang||"").toLowerCase().replace("_","-");
-    if(/premium|enhanced|siri/.test(nm)) n+=4;
-    const k=pref.indexOf(l);if(k>=0) n+=3-k;
-    if(v.localService) n+=1;
-    return n;
-  };
-  return vs.sort((a,b)=>score(b)-score(a))[0];
-}
-function stepSpeechText(){
-  const m=document.getElementById("prayMain");
-  const c=m.cloneNode(true);
-  c.querySelectorAll("textarea,.step-intention-hint,svg,script,style").forEach(n=>n.remove());
-  c.querySelectorAll("br").forEach(n=>n.replaceWith(" "));
-  const parts=[];
-  /* Jump straight into the prayer: skip the eyebrow/title lines. Mysteries keep
-     their name, and the intention step keeps its lead-in, since they have no body. */
-  const t=(sequence[stepIndex]||{}).type;
-  const sel=t==="mystery"?".step-title,.step-body":t==="intention"?".step-eyebrow":".step-body";
-  c.querySelectorAll(sel).forEach(n=>{
-    const t=n.textContent.replace(/\s+/g," ").trim();if(t) parts.push(t);
-  });
-  let txt=parts.length?parts.join(". "):c.textContent.replace(/\s+/g," ").trim();
-  const ta=document.getElementById("stepIntention");
-  if(ta&&ta.value.trim()) txt+=". "+ta.value.trim();
-  return txt.replace(/\.\s*\./g,".");
-}
-function stopSpeech(){
-  speakToken++;lastSpokenKey="";
-  clearTimeout(advTimer);advTimer=null;
-  if(HAS_TTS){try{speechSynthesis.cancel();}catch(e){}}
-}
-function speakStep(){
-  if(!HAS_TTS||!audioOn) return;
-  const e=sequence[stepIndex];if(!e) return;
-  const key=stepIndex+"|"+currentLang;
-  if(key===lastSpokenKey) return;
-  lastSpokenKey=key;
-  const my=++speakToken;
-  clearTimeout(advTimer);advTimer=null;
-  try{speechSynthesis.cancel();}catch(err){}
-  const u=new SpeechSynthesisUtterance(stepSpeechText());
-  u.lang=currentLang==="es"?"es-US":"en-US";
-  const v=pickVoice();if(v){u.voice=v;u.lang=v.lang;}
-  u.rate=speechRate();
-  const done=()=>{
-    if(my!==speakToken||!audioOn||!autoAdv) return;
-    if(e.type==="intention") return;               /* wait for the person to finish typing */
-    if(stepIndex>=sequence.length-1) return;       /* never auto-finish the rosary */
-    advTimer=setTimeout(()=>{
-      if(my===speakToken&&audioOn&&autoAdv&&!isTransitioning) document.getElementById("nextBtn").click();
-    },1400);
-  };
-  u.onend=done;
-  u.onerror=ev=>{if(ev&&(ev.error==="interrupted"||ev.error==="canceled")) return;};
-  /* iOS needs a short gap after cancel() before speak() or the new text is dropped */
-  setTimeout(()=>{if(my===speakToken) speechSynthesis.speak(u);},60);
-}
-function refreshAudioButtons(){
-  const sb=document.getElementById("speakBtn"),ab=document.getElementById("autoAdvBtn");
-  if(!sb||!ab) return;
-  if(!HAS_TTS){sb.classList.add("hidden");ab.classList.add("hidden");return;}
-  sb.classList.toggle("on",audioOn);sb.setAttribute("aria-pressed",String(audioOn));
-  ab.classList.toggle("on",autoAdv);ab.setAttribute("aria-pressed",String(autoAdv));
-}
-function saveAudioPrefs(){try{localStorage.setItem("rosary_audio",audioOn?"1":"0");localStorage.setItem("rosary_autoadv",autoAdv?"1":"0");}catch(e){}}
-const _renderStepBase=renderStep;
-renderStep=function(){_renderStepBase.apply(this,arguments);if(audioOn) speakStep();};
-function populateVoices(){
-  const sel=document.getElementById("voiceSelect");if(!sel||!HAS_TTS) return;
-  let saved="";try{saved=localStorage.getItem("rosary_voice_"+currentLang)||"";}catch(e){}
-  sel.innerHTML="";
-  const auto=document.createElement("option");auto.value="";auto.textContent=TRANSLATIONS[currentLang].voiceAuto;sel.appendChild(auto);
-  voicesForLang().forEach(v=>{const o=document.createElement("option");o.value=v.voiceURI;o.textContent=v.name+" ("+v.lang+")";sel.appendChild(o);});
-  sel.value=[...sel.options].some(o=>o.value===saved)?saved:"";
-  const r=speechRate(),rg=document.getElementById("rateRange");
-  if(rg){rg.value=r;document.getElementById("rateVal").textContent="· "+r.toFixed(2)+"×";}
-}
-function openVoiceSheet(){
-  populateVoices();
-  const sh=document.getElementById("voiceSheet");sheetReturnFocus=document.activeElement;
-  sh.classList.remove("hidden");document.body.style.overflow="hidden";
-}
-function closeVoiceSheet(){
-  const sh=document.getElementById("voiceSheet");if(sh.classList.contains("hidden")) return;
-  sh.classList.add("hidden");document.body.style.overflow="";
-  if(HAS_TTS){try{speechSynthesis.cancel();}catch(e){}}
-}
-function testVoice(){
-  if(!HAS_TTS) return;
-  stopSpeech();
-  const u=new SpeechSynthesisUtterance(TRANSLATIONS[currentLang].sampleText);
-  const v=pickVoice();u.lang=currentLang==="es"?"es-US":"en-US";if(v){u.voice=v;u.lang=v.lang;}
-  u.rate=speechRate();
-  setTimeout(()=>speechSynthesis.speak(u),60);
-}
-if(HAS_TTS){try{speechSynthesis.onvoiceschanged=populateVoices;speechSynthesis.getVoices();}catch(e){}}
 
 function animatedStepChange(direction){
   /* Perf/bug fix: guard against overlapping animations from rapid taps, which
@@ -2038,7 +1895,7 @@ document.getElementById("sheetSelect").addEventListener("change",e=>{
   renderPrayerInto(document.getElementById("sheetDisplay"),e.target.value);
   document.getElementById("sheetBody").scrollTop=0;
 });
-window.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closePrayerSheet(); closeVoiceSheet(); closeHistory(); closeSettings(); closeShare(); } });
+window.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closePrayerSheet(); closeHistory(); closeSettings(); closeShare(); } });
 document.getElementById("backFromOverview").addEventListener("click",()=>showScreen("home"));
 
 document.getElementById("beginBtn").addEventListener("click",()=>{
@@ -2051,17 +1908,6 @@ document.getElementById("beginBtn").addEventListener("click",()=>{
 });
 
 document.getElementById("holyReminderBtn").addEventListener("click",downloadHolyDayReminders);
-["voiceBtn","voiceHomeBtn"].forEach(id=>document.getElementById(id).addEventListener("click",openVoiceSheet));
-document.getElementById("voiceCloseBtn").addEventListener("click",closeVoiceSheet);
-document.getElementById("voiceBackdrop").addEventListener("click",closeVoiceSheet);
-document.getElementById("voiceSelect").addEventListener("change",e=>{try{localStorage.setItem("rosary_voice_"+currentLang,e.target.value);}catch(err){}testVoice();});
-document.getElementById("rateRange").addEventListener("input",e=>{
-  const r=parseFloat(e.target.value);document.getElementById("rateVal").textContent="· "+r.toFixed(2)+"×";
-  try{localStorage.setItem("rosary_rate",String(r));}catch(err){}
-});
-document.getElementById("rateRange").addEventListener("change",testVoice);
-document.getElementById("voiceTestBtn").addEventListener("click",testVoice);
-if(!HAS_TTS){document.getElementById("voiceHomeBtn").classList.add("hidden");document.getElementById("voiceBtn").classList.add("hidden");}
 
 /* ---- prayer history (calendar) ---- */
 let histMonth=new Date();histMonth.setDate(1);
@@ -2213,22 +2059,12 @@ document.getElementById("shareGrid").addEventListener("click",e=>{
     else{const ta=document.createElement("textarea");ta.value=APP_URL;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(err){}ta.remove();}
   }
 });
-document.getElementById("speakBtn").addEventListener("click",()=>{
-  audioOn=!audioOn;saveAudioPrefs();refreshAudioButtons();
-  if(audioOn) speakStep(); else stopSpeech();
-});
-document.getElementById("autoAdvBtn").addEventListener("click",()=>{
-  autoAdv=!autoAdv;saveAudioPrefs();refreshAudioButtons();
-  if(autoAdv&&!audioOn){audioOn=true;saveAudioPrefs();refreshAudioButtons();speakStep();}
-});
-refreshAudioButtons();
 
 document.getElementById("nextBtn").addEventListener("click",()=>{
   if(isTransitioning) return;
   if(stepIndex < sequence.length - 1){
     animatedStepChange('next');
   } else {
-    stopSpeech();
     clearSavedState();
     recordStreakCompletion();
     showScreen("complete");
@@ -2243,14 +2079,12 @@ document.getElementById("prevBtn").addEventListener("click",()=>{
 });
 
 document.getElementById("exitHomeBtn").addEventListener("click",()=>{
-  stopSpeech();
   saveState();
   showScreen("home");
   renderHome();
 });
 
 document.getElementById("doneBtn").addEventListener("click",()=>{
-  stopSpeech();
   clearSavedState();
   showScreen("home");
   renderHome();
