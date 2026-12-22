@@ -610,15 +610,11 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
   50%{box-shadow:var(--shadow-soft), 0 0 0 9px rgba(var(--gold-rgb),.12)}
 }
 .medallion{
-  animation:medallionBreathe 4.5s ease-in-out infinite;
 }
 
 @keyframes todayBreathe{
-  0%,100%{box-shadow:var(--shadow-soft), 0 0 0 0 rgba(var(--gold-rgb),0)}
-  50%{box-shadow:var(--shadow-soft), 0 0 0 7px rgba(var(--gold-rgb),.10)}
-}
-.today-pill{
-  animation:todayBreathe 4.5s ease-in-out infinite;
+  0%,100%{box-shadow:var(--shadow-soft), 0 0 8px 0 rgba(var(--gold-rgb),.28), 0 0 0 0 rgba(var(--gold-rgb),.0)}
+  50%{box-shadow:var(--shadow-soft), 0 0 30px 6px rgba(var(--gold-rgb),.55), 0 0 0 4px rgba(var(--gold-rgb),.14)}
 }
 
 .screen-fade-out{animation:screenFadeOut .16s forwards ease-in}
@@ -626,6 +622,66 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
 @keyframes screenFadeOut{from{opacity:1}to{opacity:0}}
 @keyframes screenFadeIn{from{opacity:0}to{opacity:1}}
 
+/* ================= v50 refresh ================= */
+:root{--r-card:18px;--r-ctrl:14px;--soft:rgba(var(--gold-rgb),.07)}
+html.dark-mode{--soft:rgba(var(--gold-rgb),.14)}
+.app{z-index:1}
+/* header + hamburger menu */
+header.top{display:flex;align-items:center;justify-content:space-between;padding:8px 14px 0 22px;position:relative;z-index:30}
+header.top #appVersion{padding:0;margin:0}
+.menu-btn{width:44px;height:44px;border:0;background:transparent;color:var(--ink-deep);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,transform .12s}
+.menu-btn svg{width:24px;height:24px}
+.menu-btn:active{background:var(--soft);transform:scale(.94)}
+.menu-panel{position:absolute;right:12px;top:54px;min-width:236px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:0 14px 40px rgba(0,0,0,.18);padding:6px;z-index:60;transform-origin:top right;animation:menuIn .16s ease-out}
+.menu-panel.hidden{display:none}
+@keyframes menuIn{from{opacity:0;transform:scale(.96) translateY(-4px)}to{opacity:1;transform:none}}
+.menu-item{display:flex;align-items:center;gap:13px;width:100%;padding:12px 12px;border:0;background:none;border-radius:12px;font-family:'Inter',sans-serif;font-size:14.5px;font-weight:500;color:var(--ink-deep);cursor:pointer;text-align:left;transition:background .12s,transform .12s}
+.menu-item svg{width:19px;height:19px;color:var(--gold-text);flex:none}
+.menu-item:active{background:var(--soft);transform:scale(.98)}
+.menu-item .mute-slash{opacity:0}
+.menu-item.muted .mute-slash{opacity:1}
+.menu-item .ico-sun{display:none}
+html.dark-mode .menu-item .ico-moon{display:none}
+html.dark-mode .menu-item .ico-sun{display:inline-flex}
+.menu-item .ico-moon,.menu-item .ico-sun{display:inline-flex;flex:none}
+html:not(.dark-mode) .menu-item .ico-sun{display:none}
+.menu-sep{height:1px;background:var(--line);margin:5px 10px}
+/* softer cards: tinted surfaces, fewer outlines, shadow only on the Today card */
+.streak-card,.prayers-card,.prep-card,.resume-card{border-radius:var(--r-card)}
+.today-pill{border-radius:var(--r-card)}
+.prayer-sheet-panel{border-radius:24px 24px 0 0}
+.begin-btn{border-radius:var(--r-ctrl);transition:transform .12s ease,filter .15s}
+/* glass bottom bar that fades while you read */
+.bottom-pray-nav{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.55);box-shadow:0 8px 28px rgba(0,0,0,.10);transition:opacity .4s ease,transform .4s ease}
+html.dark-mode .bottom-pray-nav{background:rgba(34,30,48,.58);border-color:rgba(255,255,255,.08)}
+.bottom-pray-nav.idle{opacity:0;transform:translateX(-50%) translateY(26px);pointer-events:none}
+/* quieter progress */
+.prog-bar{height:2px;margin:6px 8px 4px}
+.progress-text{font-size:10px;letter-spacing:.16em;opacity:.4}
+/* roomier prayer text */
+.pray-main{padding:6px 24px 12px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14px,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 14px,#000 calc(100% - 24px),transparent 100%)}
+@media (max-width:600px){.pray-main{padding:6px 18px 12px}}
+.step-title{font-size:27px;line-height:1.28;margin-bottom:14px}
+.step-body{font-size:calc(22px * var(--step-font-scale));line-height:1.78;letter-spacing:.003em}
+.step-body.litany-body{font-size:calc(22px * var(--step-font-scale));line-height:1.74}
+.step-body.meditation{font-size:calc(19px * var(--step-font-scale));line-height:1.72}
+/* page-turn motion (these override the older, faster rules above) */
+.slide-out-left{animation:slideOutLeft .2s forwards cubic-bezier(.4,0,1,1)}
+.slide-in-right{animation:slideInRight .3s forwards cubic-bezier(.22,.8,.25,1)}
+.slide-out-right{animation:slideOutRight .2s forwards cubic-bezier(.4,0,1,1)}
+.slide-in-left{animation:slideInLeft .3s forwards cubic-bezier(.22,.8,.25,1)}
+@keyframes slideOutLeft{from{transform:none;opacity:1}to{transform:translateX(-34px) scale(.985);opacity:0}}
+@keyframes slideInRight{from{transform:translateX(34px) scale(.985);opacity:0}to{transform:none;opacity:1}}
+@keyframes slideOutRight{from{transform:none;opacity:1}to{transform:translateX(34px) scale(.985);opacity:0}}
+@keyframes slideInLeft{from{transform:translateX(-34px) scale(.985);opacity:0}to{transform:none;opacity:1}}
+/* home cards rise in; buttons press softly */
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#streakContainer,.prep-card,.prayers-card,.home-links,.resume-card{animation:riseIn .55s cubic-bezier(.22,.8,.25,1) both}
+#streakContainer{animation-delay:.08s}.prep-card{animation-delay:.16s}.prayers-card{animation-delay:.24s}.home-links{animation-delay:.32s}
+.streak-card,.prayers-card,.reminder-link,.set-opt,.share-item{transition:transform .12s ease,background .15s}
+.streak-card:active,.reminder-link:active,.set-opt:active,.begin-btn:active,.share-item:active{transform:scale(.97)}
+/* Today card: solid 1px season-colored border + same shadow as other cards */
+.today-pill{box-shadow:var(--shadow-soft);border:1px solid rgb(var(--gold-rgb))}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -634,25 +690,17 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
 
   <!-- ===================== HOME SCREEN ===================== -->
   <div id="screen-home">
-    <div id="appVersion"></div>
     <header class="top">
-      <div style="display:flex;gap:8px;justify-content:center;">
-        <button class="icon-btn" id="hapticBtn" aria-label="Mute haptic feedback">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
-            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
-            <line class="mute-slash" x1="3" y1="3" x2="21" y2="21"/>
-          </svg>
-        </button>
-        <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">☾</button>
-        <button class="icon-btn" id="langBtn" aria-label="Language">ES</button>
-        <button class="icon-btn" id="infoBtn" aria-label="Prayers of the Rosary">i</button>
-        <button class="icon-btn" id="shareTopBtn" aria-label="Share the app">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
-        </button>
-        <button class="icon-btn" id="settingsBtn" aria-label="Rosary settings">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </button>
+      <span id="appVersion"></span>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+      <div class="menu-panel hidden" id="menuPanel" role="menu">
+        <button class="menu-item" id="infoBtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg><span id="mPrayers">Prayers of the Rosary</span></button>
+        <button class="menu-item" id="settingsBtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span id="mSettings">Rosary Settings</span></button>
+        <button class="menu-item" id="shareTopBtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span id="mShare">Share the App</span></button>
+        <div class="menu-sep"></div>
+        <button class="menu-item" id="hapticBtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><line class="mute-slash" x1="3" y1="3" x2="21" y2="21"/></svg><span id="mHaptic">Haptics: On</span></button>
+        <button class="menu-item" id="themeBtn" role="menuitem"><span class="ico-moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="ico-sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span id="mTheme">Dark mode</span></button>
+        <button class="menu-item" id="langBtn" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg><span id="mLang">Español</span></button>
       </div>
     </header>
 
@@ -852,7 +900,7 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
    of being stuck on whatever was cached the very first time. */
 /* APP VERSION — bump this one number on every release. It feeds the version
    label on the home screen and the service-worker cache name. */
-const APP_VERSION = 49;
+const APP_VERSION = 55;
 document.addEventListener('DOMContentLoaded',()=>{const v=document.getElementById('appVersion');if(v)v.textContent='v'+APP_VERSION;});
 /* Offline support: sw.js must sit next to this page (see README). The version in the
    query string makes the browser fetch a fresh service worker on every release. */
@@ -1059,6 +1107,7 @@ function translateUI(){
   document.getElementById("ui-footer").textContent=trans.footer;
   document.getElementById("ui-holyReminder").textContent=trans.holyReminder;
   [["historyTitle","historyTitle"],["ui-shareBtn","shareBtn"]].forEach(([id,k])=>{const el=document.getElementById(id);if(el)el.textContent=trans[k];});
+  updateMenuLabels();
   try{ document.getElementById("settingsBtn").setAttribute("aria-label",SET_T[currentLang].title); document.getElementById("shareTopBtn").setAttribute("aria-label",SHARE_T[currentLang].title); }catch(e){}
   document.getElementById("ui-backBtn").textContent=trans.backBtn;
   document.getElementById("beginBtn").textContent=trans.beginBtn;
@@ -1829,13 +1878,24 @@ prayMainEl.addEventListener('dblclick',e=>{
 /* Dark mode: respect stored preference, else system preference.
    Resolved BEFORE first render so applySeasonTheme (called inside translateUI)
    picks the correct light/dark-safe accent variant from the start. */
+const MENU_T={
+  en:{prayers:"Prayers of the Rosary",settings:"Rosary Settings",share:"Share the App",hapticOn:"Haptics: On",hapticOff:"Haptics: Off",dark:"Dark mode",light:"Light mode",lang:"Español",menu:"Menu"},
+  es:{prayers:"Oraciones del Rosario",settings:"Ajustes del Rosario",share:"Compartir la app",hapticOn:"Vibración: Sí",hapticOff:"Vibración: No",dark:"Modo oscuro",light:"Modo claro",lang:"English",menu:"Menú"}};
+function updateMenuLabels(){
+  try{
+    const T=MENU_T[currentLang],set=(id,t)=>{const el=document.getElementById(id);if(el)el.textContent=t;};
+    set("mPrayers",T.prayers);set("mSettings",T.settings);set("mShare",T.share);set("mLang",T.lang);
+    set("mTheme",document.documentElement.classList.contains("dark-mode")?T.light:T.dark);
+    set("mHaptic",document.getElementById("hapticBtn").classList.contains("muted")?T.hapticOff:T.hapticOn);
+    document.getElementById("menuBtn").setAttribute("aria-label",T.menu);
+  }catch(e){}
+}
 function applyDarkMode(isDark){
   isDarkMode = isDark;
   document.documentElement.classList.toggle("dark-mode", isDark);
-  const btn=document.getElementById("themeBtn");
-  if(btn) btn.textContent = isDark ? "☀" : "☾";
   try{ localStorage.setItem("rosary_dark_mode", isDark ? "1" : "0"); }catch(e){}
   applySeasonTheme(currentSeason);
+  updateMenuLabels();
 }
 let isDarkMode = (()=>{
   try{
@@ -1858,6 +1918,7 @@ function applyHapticsUI(){
   const btn=document.getElementById("hapticBtn");
   btn.classList.toggle("muted", !hapticsEnabled);
   btn.setAttribute("aria-label", hapticsEnabled ? "Mute haptic feedback" : "Unmute haptic feedback");
+  updateMenuLabels();
 }
 let hapticsEnabled = (()=>{
   try{
@@ -1895,7 +1956,7 @@ document.getElementById("sheetSelect").addEventListener("change",e=>{
   renderPrayerInto(document.getElementById("sheetDisplay"),e.target.value);
   document.getElementById("sheetBody").scrollTop=0;
 });
-window.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closePrayerSheet(); closeHistory(); closeSettings(); closeShare(); } });
+window.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closePrayerSheet(); closeHistory(); closeSettings(); closeShare(); closeMenu(); } });
 document.getElementById("backFromOverview").addEventListener("click",()=>showScreen("home"));
 
 document.getElementById("beginBtn").addEventListener("click",()=>{
@@ -1908,6 +1969,21 @@ document.getElementById("beginBtn").addEventListener("click",()=>{
 });
 
 document.getElementById("holyReminderBtn").addEventListener("click",downloadHolyDayReminders);
+/* the glass nav bar fades away while you read and returns on any touch or key press */
+(function(){
+  let idleTimer=null;
+  const nav=()=>document.querySelector(".bottom-pray-nav");
+  function wake(){
+    const n=nav();if(!n) return;
+    n.classList.remove("idle");clearTimeout(idleTimer);
+    idleTimer=setTimeout(()=>{
+      const sc=document.getElementById("screen-pray");
+      if(sc&&!sc.classList.contains("hidden")&&document.body.style.overflow!=="hidden") n.classList.add("idle");
+    },7000);
+  }
+  ["touchstart","pointerdown","keydown","scroll","click"].forEach(ev=>document.addEventListener(ev,wake,{passive:true,capture:true}));
+  wake();
+})();
 
 /* ---- prayer history (calendar) ---- */
 let histMonth=new Date();histMonth.setDate(1);
@@ -1963,6 +2039,20 @@ function renderSettings(){
 function openSettings(){renderSettings();document.getElementById("settingsSheet").classList.remove("hidden");document.body.style.overflow="hidden";}
 function closeSettings(){const sh=document.getElementById("settingsSheet");if(sh.classList.contains("hidden"))return;sh.classList.add("hidden");document.body.style.overflow="";}
 document.getElementById("settingsBtn").addEventListener("click",openSettings);
+/* hamburger menu */
+function closeMenu(){const m=document.getElementById("menuPanel");if(!m||m.classList.contains("hidden"))return;m.classList.add("hidden");document.getElementById("menuBtn").setAttribute("aria-expanded","false");}
+document.getElementById("menuBtn").addEventListener("click",e=>{
+  e.stopPropagation();
+  const m=document.getElementById("menuPanel"),open=m.classList.contains("hidden");
+  m.classList.toggle("hidden",!open);
+  document.getElementById("menuBtn").setAttribute("aria-expanded",String(open));
+});
+document.getElementById("menuPanel").addEventListener("click",e=>{
+  const b=e.target.closest(".menu-item");
+  if(b&&["infoBtn","settingsBtn","shareTopBtn"].includes(b.id)) closeMenu();
+  e.stopPropagation();
+});
+document.addEventListener("click",closeMenu);
 document.getElementById("settingsBtn").setAttribute("aria-label",SET_T[currentLang].title);
 document.getElementById("settingsCloseBtn").addEventListener("click",closeSettings);
 document.getElementById("settingsBackdrop").addEventListener("click",closeSettings);
@@ -2106,9 +2196,9 @@ document.getElementById("fontDownBtn").addEventListener("click",()=>{
 
 document.getElementById("langBtn").addEventListener("click",e=>{
   currentLang=currentLang==="en"?"es":"en";
-  e.target.textContent=currentLang==="en"?"ES":"EN";
   translateUI();
   renderHome();
+  updateMenuLabels();
 });
 
 window.addEventListener("keydown",e=>{
@@ -2126,7 +2216,7 @@ window.addEventListener("keydown",e=>{
 });
 
 document.addEventListener("click",e=>{
-  e.target.closest("button, [role='button'], .day-card, .today-pill, .icon-btn, .back-row, .begin-btn, .ctrl-btn, .exit-link, .bead, summary, #doneBtn, a")&&buzz(45);
+  e.target.closest("button, [role='button'], .day-card, .today-pill, .icon-btn, .menu-btn, .menu-item, .back-row, .begin-btn, .ctrl-btn, .exit-link, .bead, summary, #doneBtn, a")&&buzz(45);
 },true);
 </script>
 </body>
