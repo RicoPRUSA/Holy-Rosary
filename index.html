@@ -53,7 +53,7 @@ html,body{height:100%;overflow-x:hidden;width:100%}
 body{
   margin:0;
   font-family:'Inter',sans-serif;
-  background:radial-gradient(ellipse 900px 460px at 50% -8%,rgba(var(--gold-rgb),.07),transparent 60%),var(--cream);
+  background:var(--cream);
   color:var(--ink);
   min-height:100vh;
   display:flex;
@@ -682,6 +682,13 @@ html.dark-mode .bottom-pray-nav{background:rgba(34,30,48,.58);border-color:rgba(
 .streak-card:active,.reminder-link:active,.set-opt:active,.begin-btn:active,.share-item:active{transform:scale(.97)}
 /* Today card: solid 1px season-colored border + same shadow as other cards */
 .today-pill{box-shadow:var(--shadow-soft);border:1px solid rgb(var(--gold-rgb))}
+/* draggable progress slider */
+.prog-bar{height:3px;margin:12px 10px 8px;overflow:visible;position:relative;touch-action:none;cursor:pointer}
+.prog-bar::before{content:"";position:absolute;left:-10px;right:-10px;top:-14px;bottom:-14px}
+.prog-fill{position:relative}
+.prog-fill::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--gold);box-shadow:0 1px 4px rgba(0,0,0,.28);transition:transform .15s}
+.prog-bar.dragging .prog-fill{transition:none}
+.prog-bar.dragging .prog-fill::after{transform:scale(1.35)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -800,7 +807,7 @@ html.dark-mode .bottom-pray-nav{background:rgba(34,30,48,.58);border-color:rgba(
       </div>
 
       <div class="bead-track-holder">
-        <div class="prog-bar" id="progBar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div class="prog-fill" id="progFill"></div></div>
+        <div class="prog-bar" id="progBar" role="slider" aria-label="Progress" tabindex="0" aria-valuemin="0" aria-valuemax="100"><div class="prog-fill" id="progFill"></div></div>
         <div class="progress-text" id="progressText">Step 1 of 1</div>
       </div>
 
@@ -900,7 +907,7 @@ html.dark-mode .bottom-pray-nav{background:rgba(34,30,48,.58);border-color:rgba(
    of being stuck on whatever was cached the very first time. */
 /* APP VERSION — bump this one number on every release. It feeds the version
    label on the home screen and the service-worker cache name. */
-const APP_VERSION = 55;
+const APP_VERSION = 56;
 document.addEventListener('DOMContentLoaded',()=>{const v=document.getElementById('appVersion');if(v)v.textContent='v'+APP_VERSION;});
 /* Offline support: sw.js must sit next to this page (see README). The version in the
    query string makes the browser fetch a fresh service worker on every release. */
@@ -1969,6 +1976,44 @@ document.getElementById("beginBtn").addEventListener("click",()=>{
 });
 
 document.getElementById("holyReminderBtn").addEventListener("click",downloadHolyDayReminders);
+/* draggable progress slider: drag or tap the bar to jump to any step */
+(function(){
+  const bar=document.getElementById("progBar"); if(!bar) return;
+  let dragging=false;
+  function idxFromEvent(e){
+    const r=bar.getBoundingClientRect();
+    const f=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+    return Math.min(sequence.length-1,Math.max(0,Math.round(f*(sequence.length-1))));
+  }
+  function move(e){
+    if(!dragging) return;
+    const i=idxFromEvent(e);
+    if(i!==stepIndex){ stepIndex=i; updateProgress(); try{buzz(10);}catch(_){} }
+  }
+  function end(){
+    if(!dragging) return;
+    dragging=false; bar.classList.remove("dragging");
+    renderStep();
+  }
+  bar.addEventListener("pointerdown",e=>{
+    if(isTransitioning||!sequence.length) return;
+    dragging=true; bar.classList.add("dragging");
+    try{bar.setPointerCapture(e.pointerId);}catch(_){}
+    move(e); e.preventDefault();
+  });
+  bar.addEventListener("pointermove",move);
+  bar.addEventListener("pointerup",end);
+  bar.addEventListener("pointercancel",end);
+  ["touchstart","touchmove","touchend"].forEach(t=>bar.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
+  bar.addEventListener("dblclick",e=>e.stopPropagation());
+  bar.addEventListener("keydown",e=>{
+    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+      e.preventDefault(); e.stopPropagation();
+      const i=Math.min(sequence.length-1,Math.max(0,stepIndex+(e.key==="ArrowRight"?1:-1)));
+      if(i!==stepIndex){ stepIndex=i; renderStep(); }
+    }
+  });
+})();
 /* the glass nav bar fades away while you read and returns on any touch or key press */
 (function(){
   let idleTimer=null;
