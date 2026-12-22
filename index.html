@@ -287,8 +287,8 @@ h1.title{font-family:'Fraunces',serif;font-weight:500;font-size:27px;letter-spac
 .prayer-sheet{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center}
 .prayer-sheet.hidden{display:none}
 .prayer-sheet-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.45)}
-.prayer-sheet-panel{position:relative;width:100%;max-width:480px;max-height:85vh;max-height:85dvh;display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--cream);border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25);animation:sheetUp .25s ease-out;padding-bottom:env(safe-area-inset-bottom)}
-.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px;position:sticky;top:0;z-index:2;background:var(--cream)}
+.prayer-sheet-panel{position:relative;width:100%;max-width:480px;max-height:85vh;max-height:85dvh;display:block;overflow-y:auto;background:var(--cream);border-radius:22px 22px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25);padding-bottom:env(safe-area-inset-bottom)}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px}
 .sheet-title{font-family:'Fraunces',serif;font-weight:500;font-size:19px;color:var(--ink-deep)}
 .sheet-close{width:34px;height:34px;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--ink-deep);font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .sheet-close:active{transform:scale(.92)}
@@ -880,7 +880,7 @@ footer.home-foot{font-family:'Fraunces',serif;text-align:center;font-size:13.5px
    of being stuck on whatever was cached the very first time. */
 /* APP VERSION — bump this one number on every release. It feeds the version
    label on the home screen and the service-worker cache name. */
-const APP_VERSION = 47;
+const APP_VERSION = 48;
 document.addEventListener('DOMContentLoaded',()=>{const v=document.getElementById('appVersion');if(v)v.textContent='v'+APP_VERSION;});
 /* Offline support: sw.js must sit next to this page (see README). The version in the
    query string makes the browser fetch a fresh service worker on every release. */
